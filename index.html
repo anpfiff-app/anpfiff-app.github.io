@@ -481,6 +481,82 @@ body.has-sheet #toasts{top:calc(14px + env(safe-area-inset-top));bottom:auto}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:130}
 #print{display:none}
 
+
+/* Field windows */
+.frows{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.frow{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:12px;transition:border-color .2s}
+.frow.lim{border-color:rgba(200,255,61,.28);background:linear-gradient(180deg,rgba(200,255,61,.05),transparent)}
+.frow-h{display:flex;align-items:center;gap:10px}
+.frow-h .inp{height:42px;flex:1;min-width:0}
+.fnum{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;font:800 17px/1 var(--fc);background:var(--surface3);color:var(--tx2)}
+.frow.lim .fnum{background:var(--acc);color:var(--acc-ink)}
+.seg.sm{padding:3px;border-radius:12px;flex:none}
+.seg.sm button{height:34px;padding:0 11px;font-size:13px;border-radius:9px}
+.frow-w{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:12px;padding-left:40px}
+.tfl{display:flex;flex-direction:column;gap:5px}
+.tfl span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tfl .inp{height:42px;width:136px}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick .chip{height:42px;padding:0 12px;font:800 16px/1 var(--fc);border-radius:12px}
+.cap{display:flex;align-items:center;gap:7px;margin-top:10px;padding-left:40px;font-size:13px;font-weight:700;color:var(--tx2)}
+.cap .ic{color:var(--acc-tx)}
+.hmap{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:13px;background:var(--surface2)}
+.hrow .hg{font:italic 800 18px/1 var(--fc);text-transform:uppercase;min-width:96px;display:flex;flex-direction:column;gap:3px}
+.hrow .hg small{font:700 11px var(--fb);font-style:normal;text-transform:none;color:var(--mut)}
+.hrow .ic{color:var(--mut)}
+.hrow select.inp{width:auto;min-width:150px;height:40px;font-size:14px}
+.hrow>small{font-size:12px}
+/* Fit box */
+#fitbox:empty{display:none}
+.card #fitbox{margin-top:14px}
+.fit{border-radius:16px;padding:14px 16px;border:1px solid}
+.fit.ok{background:rgba(45,227,138,.08);border-color:rgba(45,227,138,.3)}
+.fit.bad{background:rgba(255,184,77,.07);border-color:rgba(255,184,77,.38)}
+.fit-h{display:flex;gap:12px;align-items:flex-start}
+.fit-h .ic{margin-top:2px}
+.fit.ok .fit-h .ic{color:var(--acc2-tx)}
+.fit.bad .fit-h .ic{color:var(--warn)}
+.fit-h b{display:block;font:italic 800 20px/1.1 var(--fc);text-transform:uppercase;letter-spacing:.02em}
+.fit-h span{display:block;font-size:13px;color:var(--tx2);margin-top:4px}
+.sugs{display:flex;flex-direction:column;gap:7px;margin-top:12px;padding-left:32px}
+.sugs small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.sugb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);font-weight:700;font-size:14px;transition:.15s;color:var(--tx)}
+.sugb:hover{border-color:var(--acc);background:var(--surface2)}
+.sugb .ic{color:var(--acc-tx)}
+.sugb span{flex:1}
+.sugb em{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+.sum.warn,.sum.warn .ic{color:var(--warn)}
+/* Timeline */
+.tl{display:flex;flex-direction:column;gap:8px}
+.tl-row{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center}
+.tl-l{font-size:12px;font-weight:800;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-track{position:relative;height:26px;border-radius:8px;background:repeating-linear-gradient(135deg,var(--surface2) 0 6px,transparent 6px 12px);overflow:hidden}
+.tl-win{position:absolute;top:0;bottom:0;background:var(--surface3);border-radius:8px;box-shadow:inset 0 0 0 1px var(--line2)}
+.tl-m{position:absolute;top:4px;bottom:4px;border-radius:4px}
+.tl-m.g,.tl-k.g{background:var(--acc2)}
+.tl-m.fwk,.tl-k.fwk{background:repeating-linear-gradient(135deg,var(--acc2) 0 4px,#38bdf8 4px 8px)}
+.tl-m.ko,.tl-k.ko{background:var(--acc)}
+.tl-m.ov,.tl-k.ov{background:var(--danger)}
+.legend .tl-k{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tl-ax .tl-track{background:none;height:16px;overflow:visible}
+.tl-ax em{position:absolute;transform:translateX(-50%);font:700 11px var(--fb);font-style:normal;color:var(--mut);white-space:nowrap}
+.mrow .fd small{display:block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.fwt{color:#38bdf8}.ovt{color:var(--danger)}
+@media (max-width:760px){
+  .frow-h{flex-wrap:wrap}
+  .frow-h .inp{flex:1 1 150px}
+  .frow-h .seg.sm{width:100%}
+  .frow-w,.cap{padding-left:0}
+  .tfl{flex:1}
+  .tfl .inp{width:100%}
+  .quick{width:100%}
+  .quick .chip{flex:1;justify-content:center}
+  .sugs{padding-left:0}
+  .tl-row{grid-template-columns:52px 1fr;gap:6px}
+  .mrow .fd small{display:inline;margin-left:6px}
+  .hrow select.inp{flex:1}
+}
 /* Mobile */
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:20px;padding-top:14px}
@@ -614,8 +690,8 @@ const COLORS = ['#c8ff3d', '#2de38a', '#38bdf8', '#a78bfa', '#f472b6', '#fb923c'
 const SAMPLE = ['FC Flutlicht', 'SV Anstoß', 'Kickers Nord', 'Blau-Weiß 09', 'TSV Torjäger', 'Eintracht Halle', 'Union Süd', 'SC Seitenwechsel', 'Rot-Weiß United', 'Dynamo Nachspiel', 'Borussia Bolzplatz', 'Real Rasen', 'Inter Eckfahne', 'Sporting Freistoß', 'Athletico Abseits', 'Olympia Elfmeter'];
 const DEF_CFG = {
   mode: 'groups', groupCount: 2, dist: 'seed', manual: {}, groupDouble: false, advance: 2, bestNext: 0, third: true, placement: false,
-  leagueDouble: false, leagueRounds: 0, leagueFinal: false, leagueTop: 4,
-  fields: 2, fieldNames: [], fieldMode: 'bound', start: '10:00', dur: 10, gap: 2, koDur: 12, koBreak: 10,
+  leagueDouble: false, leagueFinal: false, leagueTop: 4, gamesMode: 'rr', games: 4,
+  fields: 2, fieldNames: [], fieldWin: [], homeMap: {}, fieldMode: 'bound', start: '10:00', dur: 10, gap: 2, koDur: 12, koBreak: 10,
   pw: 3, pd: 1, pl: 0, tiebreak: 'gd'
 };
 const pad2 = n => String(n).padStart(2, '0');
@@ -630,7 +706,14 @@ const nextPow2 = n => { let p = 1; while (p < n) p *= 2; return p; };
 const maxGroups = n => Math.max(1, Math.min(8, Math.floor(n / 2)));
 
 function normalize(t) {
-  t.cfg = Object.assign(clone(DEF_CFG), t.cfg || {});
+  const old = t.cfg || {};
+  t.cfg = Object.assign(clone(DEF_CFG), old);
+  // migration v1 -> v2: "Runden begrenzen" becomes "Feste Anzahl Spiele"
+  if ('leagueRounds' in t.cfg) { if ((old.leagueRounds | 0) > 0 && !old.gamesMode) { t.cfg.gamesMode = 'fixed'; t.cfg.games = old.leagueRounds | 0; } delete t.cfg.leagueRounds; }
+  if (!Array.isArray(t.cfg.fieldWin)) t.cfg.fieldWin = [];
+  t.cfg.fieldWin = t.cfg.fieldWin.map(w => w && typeof w === 'object' ? { lim: !!w.lim, from: String(w.from || ''), to: String(w.to || '') } : { lim: false, from: '', to: '' });
+  if (!t.cfg.homeMap || typeof t.cfg.homeMap !== 'object') t.cfg.homeMap = {};
+  if (t.cfg.gamesMode !== 'fixed') t.cfg.gamesMode = 'rr';
   if (!t.cfg.manual || typeof t.cfg.manual !== 'object') t.cfg.manual = {};
   if (!Array.isArray(t.cfg.fieldNames)) t.cfg.fieldNames = [];
   t.teams = Array.isArray(t.teams) ? t.teams.filter(x => x && x.id) : [];
@@ -683,40 +766,165 @@ function roundRobin(ids, double) {
 }
 function rrRoundCount(n, double) { const r = n % 2 ? n : n - 1; return double ? r * 2 : r; }
 
-/* Greedy slot scheduler */
-function scheduleGroupMatches(items, F, allowed) {
-  const un = items.slice(), last = {}, perG = {}, totG = {};
-  items.forEach(m => { totG[m.g] = (totG[m.g] || 0) + 1; perG[m.g] = 0; });
-  let slot = 0, guard = 0;
-  while (un.length && guard++ < 10000) {
-    const busy = new Set(); let placed = 0;
-    for (let f = 0; f < F; f++) {
-      const minR = {};
-      un.forEach(m => { if (minR[m.g] == null || m.round < minR[m.g]) minR[m.g] = m.round; });
-      let best = null, bs = -Infinity;
-      for (const m of un) {
-        if (!allowed(m.g, f)) continue;
-        if (busy.has(m.h) || busy.has(m.a)) continue;
-        if (m.round > minR[m.g] + 1) continue;
-        const lh = last[m.h] == null ? -99 : last[m.h], la = last[m.a] == null ? -99 : last[m.a];
-        let s = 0;
-        if (lh === slot - 1) s -= 1000;
-        if (la === slot - 1) s -= 1000;
-        s -= (m.round - minR[m.g]) * 60;
-        s += Math.min(slot - lh, 12) + Math.min(slot - la, 12);
-        s -= (perG[m.g] / totG[m.g]) * 30;
-        if (s > bs) { bs = s; best = m; }
-      }
-      if (best) {
-        best.slot = slot; best.field = f;
-        busy.add(best.h); busy.add(best.a);
-        last[best.h] = slot; last[best.a] = slot; perG[best.g]++;
-        un.splice(un.indexOf(best), 1); placed++;
+/* ============ Fixed number of games per team ============ */
+/* Returns {edges:[[a,b,round]], short:[idx]} for n teams, N games each (indices into the group list) */
+function fixedPairs(n, N) {
+  N = clamp(N, 1, 2 * (n - 1));
+  const edges = [], short = [];
+  const layers = N <= n - 1 ? [N] : [n - 1, N - (n - 1)];
+  const first = {}; // "a-b" -> orientation of first meeting
+  const key = (a, b) => a < b ? a + '-' + b : b + '-' + a;
+  const addE = (a, b, layer) => {
+    const k = key(a, b);
+    if (layer > 0 && first[k]) { const [h, w] = first[k]; edges.push([w, h]); return; }
+    first[k] = [a, b]; edges.push([a, b]);
+  };
+  layers.forEach((k, li) => {
+    if (li === 0 && layers.length === 2) {
+      // full round robin first, keep circle-method orientation
+      const idx = Array.from({ length: n }, (_, i) => i);
+      roundRobin(idx, false).forEach(ms => ms.forEach(([a, b]) => addE(a, b, 0)));
+      return;
+    }
+    const half = Math.floor(k / 2);
+    for (let d = 1; d <= half; d++) for (let i = 0; i < n; i++) { const j = (i + d) % n; (i + d) % 2 ? addE(j, i, li) : addE(i, j, li); }
+    if (k % 2) {
+      if (n % 2 === 0) { for (let i = 0; i < n / 2; i++) i % 2 ? addE(i + n / 2, i, li) : addE(i, i + n / 2, li); }
+      else {
+        // n odd: Hamilton cycle with offset m=(n-1)/2 (gcd(m,n)=1); drop last seed, pair along the path
+        const m = (n - 1) / 2, path = [];
+        for (let j = 1; j < n; j++) path.push((n - 1 + j * m) % n);
+        for (let j = 0; j + 1 < path.length; j += 2) j % 4 ? addE(path[j + 1], path[j], li) : addE(path[j], path[j + 1], li);
+        short.push(n - 1);
       }
     }
-    slot++;
+  });
+  // greedy edge colouring -> rounds
+  const busy = [];
+  const out = edges.map(([a, b]) => {
+    let r = 0; while (busy[r] && (busy[r].has(a) || busy[r].has(b))) r++;
+    (busy[r] = busy[r] || new Set()).add(a); busy[r].add(b);
+    return [a, b, r];
+  });
+  return { edges: out, short };
+}
+/* items for one group */
+function groupItems(ids, g, fixed, N, double) {
+  if (!fixed) {
+    const items = [];
+    roundRobin(ids, double).forEach((ms, r) => ms.forEach(([h, a]) => items.push({ g, round: r, h, a })));
+    return { items, short: [] };
+  }
+  if (ids.length < 2) return { items: [], short: [] };
+  const fp = fixedPairs(ids.length, N);
+  return { items: fp.edges.map(([a, b, r]) => ({ g, round: r, h: ids[a], a: ids[b] })), short: fp.short.map(i => ids[i]) };
+}
+
+/* ============ Field windows ============ */
+function fieldWindows(c) {
+  const S0 = parseTime(c.start), out = [];
+  for (let f = 0; f < c.fields; f++) {
+    const w = (c.fieldWin || [])[f] || {};
+    if (!w.lim) { out.push({ from: S0, to: Infinity, lim: false }); continue; }
+    const from = parseTime(w.from || c.start); let to = parseTime(w.to || fmtTime(from + 90));
+    if (to <= from) to += 1440;
+    out.push({ from, to, lim: true });
+  }
+  return out;
+}
+function fieldCapacity(c, f) {
+  const W = fieldWindows(c)[f], S0 = parseTime(c.start), step = c.dur + c.gap;
+  if (!W || !W.lim) return { games: Infinity, to: Infinity };
+  const k0 = Math.max(0, Math.ceil((W.from - S0) / step));
+  const t0 = S0 + k0 * step;
+  const games = W.to - c.dur < t0 ? 0 : Math.floor((W.to - c.dur - t0) / step) + 1;
+  return { games, to: W.to, from: W.from };
+}
+/* default home field per group: biggest group -> field with most capacity */
+function homeFields(c, groups) {
+  const G = groups.length, F = c.fields, W = fieldWindows(c);
+  const cap = f => W[f].to - W[f].from;
+  const fOrder = Array.from({ length: F }, (_, f) => f).sort((a, b) => cap(b) - cap(a) || a - b);
+  const gOrder = Array.from({ length: G }, (_, g) => g).sort((a, b) => groups[b].length - groups[a].length || a - b);
+  const home = Array.from({ length: G }, () => new Set());
+  const hm = c.homeMap || {};
+  // default assignment
+  const def = {}; gOrder.forEach((g, i) => def[g] = fOrder[i % F]);
+  for (let g = 0; g < G; g++) { const u = hm[g]; home[g].add(u != null && u >= 0 && u < F ? +u : def[g]); }
+  // fields without any group: help groups in size order
+  const used = new Set(home.flatMap(s => [...s]));
+  let gi = 0; fOrder.forEach(f => { if (!used.has(f)) { home[gOrder[gi % G]].add(f); gi++; } });
+  return home;
+}
+
+/* Time-based greedy slot scheduler for group/league matches */
+function scheduleGroupsTimed(items, o) {
+  const { S0, step, dur, W, home, bound } = o, F = W.length;
+  const un = items.slice(), last = {}, perG = {}, totG = {};
+  items.forEach(m => { totG[m.g] = (totG[m.g] || 0) + 1; perG[m.g] = 0; });
+  const lastUsable = Math.max(...W.map(w => w.to - dur));
+  let overF = 0; W.forEach((w, f) => { if (w.to > W[overF].to) overF = f; });
+  let k = 0, guard = 0;
+  while (un.length && guard++ < 20000) {
+    const t = S0 + k * step;
+    let usable = [], overflow = false;
+    if (t > lastUsable) { usable = [overF]; overflow = true; }
+    else for (let f = 0; f < F; f++) if (t >= W[f].from && t + dur <= W[f].to) usable.push(f);
+    if (usable.length) {
+      const busy = new Set();
+      // groups whose home fields are closed for good
+      const orphan = g => bound && [...home[g]].every(f => W[f].to - dur < t);
+      for (const f of usable) {
+        const minR = {};
+        un.forEach(m => { if (minR[m.g] == null || m.round < minR[m.g]) minR[m.g] = m.round; });
+        const cands = un.filter(m => !busy.has(m.h) && !busy.has(m.a) && m.round <= minR[m.g] + 1);
+        if (!cands.length) continue;
+        let pool = cands;
+        if (bound) { const hc = cands.filter(m => home[m.g].has(f) || orphan(m.g)); if (hc.length) pool = hc; }
+        let best = null, bs = -Infinity;
+        for (const m of pool) {
+          const lh = last[m.h] == null ? -99 : last[m.h], la = last[m.a] == null ? -99 : last[m.a];
+          let s = 0;
+          if (lh === k - 1) s -= 1000;
+          if (la === k - 1) s -= 1000;
+          s -= (m.round - minR[m.g]) * 60;
+          s += Math.min(k - lh, 12) + Math.min(k - la, 12);
+          s -= (perG[m.g] / totG[m.g]) * 30;
+          if (s > bs) { bs = s; best = m; }
+        }
+        best.slot = k; best.field = f; best.time = t; best.over = overflow;
+        best.fw = bound && !home[best.g].has(f);
+        busy.add(best.h); busy.add(best.a); last[best.h] = k; last[best.a] = k; perG[best.g]++;
+        un.splice(un.indexOf(best), 1);
+      }
+    }
+    k++;
   }
   return items;
+}
+/* KO phases on field windows */
+function scheduleKO(phases, o) {
+  const { start, step, dur, W } = o, F = W.length;
+  let overF = 0; W.forEach((w, f) => { if (w.to > W[overF].to) overF = f; });
+  let t = start;
+  phases.forEach((ph, pi) => {
+    const isFinal = pi === phases.length - 1 && ph.length === 1;
+    let rest = ph.slice(), guard = 0;
+    while (rest.length && guard++ < 500) {
+      let fs = [];
+      for (let f = 0; f < F; f++) if (t >= W[f].from && t + dur <= W[f].to) fs.push(f);
+      let over = false;
+      if (!fs.length) {
+        // wait for a field that opens later?
+        const later = W.map(w => w.from).filter((fr, f) => fr > t && fr + dur <= W[f].to);
+        if (later.length) { t = Math.min(...later); continue; }
+        fs = [overF]; over = true;
+      }
+      if (isFinal) fs = fs.includes(overF) ? [overF] : [fs.slice().sort((a, b) => W[b].to - W[a].to || a - b)[0]];
+      rest.splice(0, fs.length).forEach((m, j) => { m.field = fs[j]; m.time = t; m.dur = dur; m.over = over; });
+      t += step;
+    }
+  });
 }
 
 /* ============ Knockout ============ */
@@ -790,14 +998,17 @@ function sanitizeCfg(t) {
   if (c.mode === 'league') {
     const opts = [2, 4, 8].filter(k => k <= n);
     if (!opts.includes(c.leagueTop)) c.leagueTop = opts.length ? opts[opts.length - 1] : 2;
-    c.leagueRounds = clamp(c.leagueRounds | 0, 0, rrRoundCount(n, c.leagueDouble));
+  }
+  if (c.mode !== 'ko') {
+    const gs = teamGroups(t), minSize = Math.max(2, Math.min(...gs.map(g => g.length)));
+    c.games = clamp(c.games | 0, 1, Math.max(1, 2 * (minSize - 1)));
   }
   ['dur', 'gap', 'koDur', 'koBreak'].forEach(k => { c[k] = clamp(c[k] | 0, k === 'dur' || k === 'koDur' ? 1 : 0, 180); });
 }
 
 /* Build complete plan */
 function effT(t) { const tt = Object.assign({}, t, { cfg: Object.assign({}, t.cfg) }); sanitizeCfg(tt); return tt; }
-function buildPlan(t) {
+function buildPlan(t, noSug) {
   t = effT(t);
   const c = t.cfg, n = t.teams.length, errors = [];
   const F = c.fields;
@@ -814,19 +1025,24 @@ function buildPlan(t) {
   const stepG = c.dur + c.gap, stepK = c.koDur + c.gap, start = parseTime(c.start);
   const hasGroupStage = c.mode !== 'ko';
   const bound = c.mode === 'groups' && G >= 2 && c.fieldMode === 'bound';
-  const allowed = (g, f) => !bound ? true : (F >= G ? f % G === g : g % F === f);
+  const W = fieldWindows(c), home = homeFields(c, groups);
+  const fixed = hasGroupStage && c.gamesMode === 'fixed';
+  const notes = [];
 
   // group / league matches
   const items = [];
   if (hasGroupStage) {
     groups.forEach((ids, g) => {
-      let rounds = roundRobin(ids, c.mode === 'groups' ? c.groupDouble : c.leagueDouble);
-      if (c.mode === 'league' && c.leagueRounds > 0) rounds = rounds.slice(0, c.leagueRounds);
-      rounds.forEach((ms, r) => ms.forEach(([h, a]) => items.push({ g, round: r, h, a })));
+      const gi = groupItems(ids, g, fixed, c.games, c.mode === 'groups' ? c.groupDouble : c.leagueDouble);
+      items.push(...gi.items);
+      gi.short.forEach(id => {
+        const tm = t.teams.find(x => x.id === id);
+        notes.push(`${ids.length} Teams × ${c.games} Spiele geht nicht exakt auf – ${tm ? '„' + tm.name + '“' : 'ein Team'}${c.mode === 'groups' ? ' (Gruppe ' + LETTERS[g] + ')' : ''} spielt ${c.games - 1}.`);
+      });
     });
-    scheduleGroupMatches(items, F, allowed);
+    scheduleGroupsTimed(items, { S0: start, step: stepG, dur: c.dur, W, home, bound });
   }
-  const gm = items.map(it => ({ id: uid(), phase: 'group', g: it.g, round: it.round, home: { t: it.h }, away: { t: it.a }, field: it.field, time: start + it.slot * stepG, dur: c.dur }));
+  const gm = items.map(it => ({ id: uid(), phase: 'group', g: it.g, round: it.round, home: { t: it.h }, away: { t: it.a }, field: it.field, time: it.time, dur: c.dur, fw: !!it.fw, over: !!it.over }));
   let koStart = start;
   if (gm.length) koStart = Math.max(...gm.map(m => m.time)) + c.dur + c.koBreak;
 
@@ -850,22 +1066,19 @@ function buildPlan(t) {
     for (let k = 1; k < rs.length - 1; k++) phases.push(rs[k]);
     if (br.third) phases.push([br.third]);
     phases.push(rs[rs.length - 1]);
-    let tm = koStart;
-    phases.filter(p => p.length).forEach(ph => {
-      for (let i = 0; i < ph.length; i += F) {
-        ph.slice(i, i + F).forEach((m, j) => { m.field = j; m.time = tm; m.dur = c.koDur; km.push(m); });
-        tm += stepK;
-      }
-    });
+    const ph = phases.filter(p => p.length);
+    scheduleKO(ph, { start: koStart, step: stepK, dur: c.koDur, W });
+    ph.forEach(p => km.push(...p));
   }
   const all = [...gm, ...km].sort((a, b) => a.time - b.time || a.field - b.field);
-  all.forEach((m, i) => { m.no = i + 1; m.hs = null; m.as = null; m.done = false; });
+  all.forEach((m, i) => { m.no = i + 1; m.hs = null; m.as = null; m.done = false; if (!m.fw) delete m.fw; if (!m.over) delete m.over; });
   res.matches = all;
 
   // info
   const cnt = {}; t.teams.forEach(x => cnt[x.id] = 0);
   gm.forEach(m => { cnt[m.home.t]++; cnt[m.away.t]++; });
   let pmin = Math.min(...Object.values(cnt)), pmax = Math.max(...Object.values(cnt));
+  const gmin = pmin, gmax = pmax;
   if (br) {
     const Q = br.Q;
     const placedRanks = new Set();
@@ -878,10 +1091,69 @@ function buildPlan(t) {
     else { if (guaranteed) pmin += 1; pmax += br.rounds.length; }
   }
   const end = all.length ? Math.max(...all.map(m => m.time + m.dur)) : start;
-  res.info = { G, bracket: br, place, total: all.length, pmin, pmax, start, end, groupCount: gm.length, koCount: km.length };
+  const overM = all.filter(m => m.over);
+  const excess = overM.length ? Math.max(0, ...overM.map(m => m.time + m.dur - W[m.field].to)) : 0;
+  const allLim = W.every(w => w.lim), anyLim = W.some(w => w.lim);
+  const hallEnd = allLim ? Math.max(...W.map(w => w.to)) : null;
+  res.info = { G, bracket: br, place, total: all.length, pmin, pmax, gmin, gmax, start, end, groupCount: gm.length, koCount: km.length,
+    W, home, bound, notes, overCount: overM.length, excess, allLim, anyLim, hallEnd, buffer: hallEnd != null ? hallEnd - end : null,
+    fw: gm.filter(m => m.fw).length };
+  if (overM.length && !noSug) res.info.sug = suggestFits(t);
   return res;
 }
-
+/* Try alternatives that make the plan fit into the field windows */
+function suggestFits(t) {
+  const c = t.cfg, out = [];
+  // Fairness: zuerst nur Spielanzahlen vorschlagen, bei denen jedes Team exakt gleich oft spielt
+  const nList = cur => { const gs = teamGroups(t), all = []; for (let N = cur - 1; N >= 2; N--) all.push(N); const fair = all.filter(N => gs.every(g => (g.length * N) % 2 === 0)); return fair.concat(all.filter(N => !fair.includes(N))); };
+  const tryP = patch => { const tt = Object.assign({}, t, { cfg: Object.assign({}, c, patch) }); const p = buildPlan(tt, true); return !p.errors.length && p.info.overCount === 0 ? p : null; };
+  // 1) shorter games
+  if (c.mode !== 'ko') {
+    for (let d = c.dur - 1; d >= Math.max(3, Math.ceil(c.dur / 2)); d--) {
+      const kd = Math.max(d, c.koDur - (c.dur - d));
+      const p = tryP({ dur: d, koDur: Math.min(c.koDur, kd) });
+      if (p) { out.push({ txt: `Mit ${d} Min Spielzeit${Math.min(c.koDur, kd) !== d ? ` (Finalrunde ${Math.min(c.koDur, kd)} Min)` : ''} passt alles`, patch: { dur: d, koDur: Math.min(c.koDur, kd) }, end: p.info.end }); break; }
+    }
+  } else {
+    for (let d = c.koDur - 1; d >= Math.max(3, Math.ceil(c.koDur / 2)); d--) { const p = tryP({ koDur: d }); if (p) { out.push({ txt: `Mit ${d} Min Spielzeit passt alles`, patch: { koDur: d }, end: p.info.end }); break; } }
+  }
+  // 2) fewer games per team
+  if (c.mode !== 'ko') {
+    const curN = c.gamesMode === 'fixed' ? c.games : Math.max(1, Math.min(...teamGroups(t).map(g => g.length - 1)) * (c.mode === 'groups' ? (c.groupDouble ? 2 : 1) : (c.leagueDouble ? 2 : 1)));
+    for (const N of nList(curN)) {
+      const p = tryP({ gamesMode: 'fixed', games: N });
+      if (p) { out.push({ txt: `Mit ${N} ${N === 1 ? 'Spiel' : 'Spielen'} pro Team passt alles`, patch: { gamesMode: 'fixed', games: N }, end: p.info.end }); break; }
+    }
+  }
+  // 3) drop extras
+  const extras = [];
+  if (c.mode === 'groups' && c.placement) extras.push([{ placement: false }, 'Ohne Platzierungsspiele']);
+  if (c.third) extras.push([{ third: false }, 'Ohne Spiel um Platz 3']);
+  if (c.mode === 'groups' && c.placement && c.third) extras.push([{ placement: false, third: false }, 'Ohne Platzierungsspiele und Platz 3']);
+  for (const [patch, txt] of extras) { const p = tryP(patch); if (p) { out.push({ txt: txt + ' passt alles', patch, end: p.info.end }); break; } }
+  // 4) combination: fewer games + shorter games (+ without extras)
+  if (!out.length && c.mode !== 'ko') {
+    const curN = c.gamesMode === 'fixed' ? c.games : Math.max(1, Math.min(...teamGroups(t).map(g => g.length - 1)));
+    const base = {}; if (c.mode === 'groups' && c.placement) base.placement = false; if (c.third) base.third = false;
+    const variants = Object.keys(base).length ? [{}, base] : [{}];
+    outer: for (const ex of variants) for (const N of nList(curN)) for (let d = c.dur; d >= Math.max(3, Math.ceil(c.dur / 2)); d--) {
+      const kd = Math.min(c.koDur, Math.max(d, c.koDur - (c.dur - d)));
+      const patch = Object.assign({ gamesMode: 'fixed', games: N, dur: d, koDur: kd }, ex);
+      const p = tryP(patch);
+      if (p) {
+        const parts = [`${N} ${N === 1 ? 'Spiel' : 'Spielen'} pro Team`]; if (d !== c.dur) parts.push(`${d} Min Spielzeit`);
+        const off = []; if (ex.placement === false) off.push('Platzierungsspiele'); if (ex.third === false) off.push('Spiel um Platz 3');
+        out.push({ txt: `Mit ${off.length ? parts.join(', ') + ' und ohne ' + off.join(' / ') : parts.join(' und ')} passt alles`, patch, end: p.info.end }); break outer;
+      }
+    }
+  }
+  // 5) shorter breaks
+  if (c.gap > 0 || c.koBreak > 0) {
+    const p = tryP({ gap: Math.min(c.gap, 1), koBreak: Math.min(c.koBreak, 5) });
+    if (p) out.push({ txt: `Mit kürzeren Pausen (${Math.min(c.gap, 1)} Min, vor der Finalrunde ${Math.min(c.koBreak, 5)} Min) passt alles`, patch: { gap: Math.min(c.gap, 1), koBreak: Math.min(c.koBreak, 5) }, end: p.info.end });
+  }
+  return out;
+}
 function koPathText(br) {
   if (!br) return null;
   const names = br.rounds.map((_, k) => roundName(br.P >> k));
@@ -1254,13 +1526,34 @@ function summaryOf(t) {
   const p = buildPlan(t);
   if (p.errors.length) return { bad: true, txt: p.errors[0], p };
   const i = p.info;
-  return { bad: false, p, txt: `${i.total} Spiele · ${i.pmin === i.pmax ? i.pmin : i.pmin + '–' + i.pmax} Spiele/Team · ${fmtTime(i.start)}–${fmtTime(i.end)} Uhr` };
+  const base = `${i.total} Spiele · ${i.G ? (i.gmin === i.gmax ? i.gmin : i.gmin + '–' + i.gmax) + ' Gruppenspiele/Team' : (i.pmin === i.pmax ? i.pmin : i.pmin + '–' + i.pmax) + ' Spiele/Team'} · ${fmtTime(i.start)}–${fmtTime(i.end)} Uhr`;
+  if (i.overCount) return { bad: false, warn: true, p, txt: `Passt nicht in die Hallenzeit: ${i.overCount} ${i.overCount === 1 ? 'Spiel' : 'Spiele'} / ${i.excess} Min zu viel` };
+  return { bad: false, p, txt: base + (i.allLim ? ` · Puffer ${i.buffer} Min` : '') };
+}
+function fitHTML(i) {
+  if (i.overCount) {
+    S.sug = i.sug || [];
+    return `<div class="fit bad"><div class="fit-h">${ic('alert')}<div><b>Passt nicht in die Hallenzeit</b><span>${i.overCount} ${i.overCount === 1 ? 'Spiel liegt' : 'Spiele liegen'} außerhalb der Feldzeiten · ${i.excess} Min zu viel · Ende ${fmtTime(i.end)}</span></div></div>
+      ${S.sug.length ? `<div class="sugs"><small>Vorschläge – antippen zum Übernehmen</small>${S.sug.map((x, k) => `<button class="sugb" data-a="applySug" data-i="${k}">${ic('spark', 'ic-s')}<span>${esc(x.txt)}</span><em>Ende ${fmtTime(x.end)}</em></button>`).join('')}</div>`
+        : `<div class="sugs"><small>Auch mit kürzeren oder weniger Spielen passt es nicht – mehr Hallenzeit oder ein weiteres Feld einplanen.</small></div>`}</div>`;
+  }
+  if (i.allLim) return `<div class="fit ok"><div class="fit-h">${ic('check')}<div><b>Passt: Ende ${fmtTime(i.end)}, Puffer ${i.buffer} Min</b><span>Alle Spiele liegen in den gebuchten Feldzeiten${i.fw ? ` · ${i.fw}× Feldwechsel` : ''}.</span></div></div></div>`;
+  if (i.anyLim) return `<div class="fit ok"><div class="fit-h">${ic('check')}<div><b>Passt in die Feldzeiten · Ende ${fmtTime(i.end)}</b><span>Begrenzte Felder werden nur in ihrem Zeitfenster belegt${i.fw ? ` · ${i.fw}× Feldwechsel` : ''}.</span></div></div></div>`;
+  return '';
+}
+function capText(c, f) {
+  const W = fieldWindows(c)[f]; if (!W.lim) return 'Unbegrenzt verfügbar';
+  const cp = fieldCapacity(c, f);
+  return `≈ ${cp.games} ${cp.games === 1 ? 'Spiel' : 'Spiele'} · ${fmtTime(W.from)}–${fmtTime(W.to)} · ${W.to - W.from} Min`;
 }
 function updateSummary() {
   const el = $('#sumline'); if (!el || S.view !== 'setup') return;
   const s = summaryOf(cur());
-  el.className = 'sum' + (s.bad ? ' bad' : '');
-  el.innerHTML = ic(s.bad ? 'alert' : 'bolt') + `<span>${esc(s.txt)}</span>`;
+  el.className = 'sum' + (s.bad ? ' bad' : s.warn ? ' warn' : '');
+  el.innerHTML = ic(s.bad || s.warn ? 'alert' : 'bolt') + `<span>${esc(s.txt)}</span>`;
+  const fb = $('#fitbox'); if (fb) fb.innerHTML = s.bad ? '' : fitHTML(s.p.info);
+  const tc = effT(cur()).cfg;
+  document.querySelectorAll('[data-cap]').forEach(el2 => { el2.textContent = capText(tc, +el2.dataset.cap); });
   const b = $('#startBtn'); if (b) b.disabled = s.bad;
   const b2 = $('#startBtn2'); if (b2) b2.disabled = s.bad;
 }
@@ -1331,7 +1624,7 @@ function stepMode(t) {
         <div class="row row-wrap">${seg('dist', c.dist, [['seed', 'Setzliste'], ['order', 'Reihenfolge'], ['manual', 'Manuell']])}<button class="btn btn-sm btn-ghost" data-a="draw">${ic('shuffle', 'ic-s')}Zufällig auslosen</button></div></div>
       ${groupPreview(t, gs, c.dist === 'manual')}
       <div style="margin-top:14px"></div>
-      ${opt('Hin- und Rückspiel', 'Jede Paarung zweimal mit getauschtem Heimrecht.', toggle('groupDouble', c.groupDouble))}
+      ${gamesBlock(t, gs, plan, 'groupDouble')}
     </div>
     <div class="card"><div class="card-h"><h3>Finalrunde</h3></div>
       ${opt('Weiter pro Gruppe', `Die besten ${c.advance} jeder Gruppe erreichen die Finalrunde.`, stepper('advance', c.advance, 1, { min: 1, max: minSize }))}
@@ -1341,10 +1634,9 @@ function stepMode(t) {
       ${G === 2 && gs.some(g => g.length > c.advance) ? opt('Platzierungsspiele', placementText(t, gs), toggle('placement', c.placement)) : ''}
     </div>`;
   } else if (c.mode === 'league') {
-    const maxR = rrRoundCount(n, c.leagueDouble), tops = [2, 4, 8].filter(k => k <= n);
+    const tops = [2, 4, 8].filter(k => k <= n);
     h += `<div class="card"><div class="card-h"><h3>Liga</h3></div>
-      ${opt('Hin- und Rückrunde', 'Jede Paarung zweimal mit getauschtem Heimrecht.', toggle('leagueDouble', c.leagueDouble))}
-      ${opt('Spiele pro Team begrenzen', `Anzahl Spieltage (${maxR} insgesamt). ${n % 2 && c.leagueRounds ? 'Bei ungerader Teamzahl hat je Spieltag ein Team spielfrei.' : ''}`, stepper('leagueRounds', c.leagueRounds, 1, { min: 0, max: maxR, fmt: v => v ? v : 'alle' }))}
+      ${gamesBlock(t, teamGroups(t), plan, 'leagueDouble')}
       ${opt('Finalrunde', 'Die Besten der Tabelle spielen den Sieger im K.o. aus.', toggle('leagueFinal', c.leagueFinal))}
       ${c.leagueFinal ? `<div class="opt" style="flex-wrap:wrap"><div class="opt-t"><b>Teilnehmer</b></div>${seg('leagueTop', c.leagueTop, tops.map(k => [k, `Top ${k} · ${k === 2 ? 'Finale' : k === 4 ? 'Halbfinale' : 'Viertelfinale'}`]))}</div>
         ${c.leagueTop >= 4 ? opt('Spiel um Platz 3', 'Die Verlierer der Halbfinals spielen um Bronze.', toggle('third', c.third)) : ''}
@@ -1358,6 +1650,20 @@ function stepMode(t) {
   }
   return h;
 }
+function gamesBlock(t, gs, plan, dk) {
+  const c = t.cfg, minSize = Math.min(...gs.map(g => g.length)), maxN = Math.max(1, 2 * (minSize - 1));
+  const fixed = c.gamesMode === 'fixed', dbl = !!c[dk];
+  const per = gs.map(g => (g.length - 1) * (dbl ? 2 : 1)), mn = Math.min(...per), mx = Math.max(...per);
+  const rrTxt = mn === mx ? `Jedes Team spielt ${mn} ${mn === 1 ? 'Spiel' : 'Spiele'}` : `${mn}–${mx} Spiele pro Team (je nach Gruppengröße)`;
+  const N = c.games;
+  const fxTxt = `Jedes Team spielt genau ${N} ${N === 1 ? 'Spiel' : 'Spiele'}${N > minSize - 1 ? ' · einige Paarungen zweimal (Heimrecht getauscht)' : ''}`;
+  const notes = (plan && plan.info && plan.info.notes) || [];
+  return `<div class="opt" style="flex-wrap:wrap"><div class="opt-t"><b>Spiele pro Team</b><small>${fixed ? fxTxt : rrTxt}</small></div>
+      ${seg('gamesMode', c.gamesMode, [['rr', 'Jeder gegen jeden'], ['fixed', 'Feste Anzahl']])}</div>
+    ${fixed ? opt('Anzahl Spiele', `Gleich viele Spiele für alle – fair auch bei knapper Hallenzeit (1–${maxN}).`, stepper('games', N, 1, { min: 1, max: maxN, unit: N === 1 ? 'Spiel' : 'Spiele' }))
+      : opt(c.mode === 'league' ? 'Hin- und Rückrunde' : 'Hin- und Rückspiel', 'Jede Paarung zweimal mit getauschtem Heimrecht.', toggle(dk, dbl))}
+    ${notes.map(x => `<div class="note" style="margin:2px 0 12px">${ic('info')}<div>${esc(x)}</div></div>`).join('')}`;
+}
 function placementText(t, gs) {
   const out = [];
   for (let r = t.cfg.advance + 1; r <= Math.max(gs[0].length, gs[1].length); r++) if (gs[0].length >= r && gs[1].length >= r) out.push(`${r}. A – ${r}. B = Platz ${2 * r - 1}`);
@@ -1365,24 +1671,36 @@ function placementText(t, gs) {
 }
 function stepFlow(t) {
   t = effT(t); const c = t.cfg, gs = teamGroups(t), G = gs.length, F = c.fields;
-  const hasKO = !!buildPlan(t).info.bracket, hasGroups = c.mode !== 'ko';
+  const plan = buildPlan(t), hasKO = !!plan.info.bracket, hasGroups = c.mode !== 'ko';
+  const W = fieldWindows(c);
+  const rows = Array.from({ length: F }, (_, f) => {
+    const w = c.fieldWin[f] || {}, lim = !!w.lim;
+    return `<div class="frow ${lim ? 'lim' : ''}"><div class="frow-h"><span class="fnum">${f + 1}</span>
+      <input class="inp" data-in="field" data-i="${f}" value="${esc(c.fieldNames[f] || '')}" placeholder="Feld ${f + 1}" maxlength="24" aria-label="Name Feld ${f + 1}">
+      <div class="seg sm"><button class="${lim ? '' : 'on'}" data-a="winLim" data-i="${f}" data-v="0">Unbegrenzt</button><button class="${lim ? 'on' : ''}" data-a="winLim" data-i="${f}" data-v="1">Begrenzt</button></div></div>
+      ${lim ? `<div class="frow-w"><label class="tfl"><span>von</span><input class="inp" type="time" data-in="win" data-i="${f}" data-k="from" value="${esc(w.from || c.start)}"></label>
+        <label class="tfl"><span>bis</span><input class="inp" type="time" data-in="win" data-i="${f}" data-k="to" value="${esc(w.to || fmtTime(W[f].to))}"></label>
+        <div class="quick">${[45, 60, 90, 120].map(m => `<button class="chip ${W[f].to - W[f].from === m ? 'on' : ''}" data-a="winQuick" data-i="${f}" data-m="${m}">${m}′</button>`).join('')}</div></div>` : ''}
+      <div class="cap">${ic('clock', 'ic-s')}<span data-cap="${f}">${esc(capText(c, f))}</span></div></div>`;
+  }).join('');
   let map = '';
   if (c.mode === 'groups' && G >= 2) {
-    const items = [];
-    if (F >= G) for (let g = 0; g < G; g++) { const fs = []; for (let f = 0; f < F; f++) if (f % G === g) fs.push(esc(fieldName(t, f))); items.push(`Gruppe ${LETTERS[g]} → <b>${fs.join(' + ')}</b>`); }
-    else for (let g = 0; g < G; g++) items.push(`Gruppe ${LETTERS[g]} → <b>${esc(fieldName(t, g % F))}</b>`);
-    map = `<div class="opt" style="display:block"><div class="row row-wrap" style="justify-content:space-between"><div class="opt-t"><b>Feldverteilung</b><small>${c.fieldMode === 'bound' ? 'Jede Gruppe spielt fest auf ihrem Feld – ideal für parallele Gruppen.' : 'Alle Spiele werden frei auf alle Felder verteilt.'}</small></div>
-      ${seg('fieldMode', c.fieldMode, [['bound', 'Gruppen fest auf Felder'], ['mixed', 'Alle Felder gemischt']])}</div>
-      ${c.fieldMode === 'bound' ? `<div class="fmap">${items.map(x => `<span>${x}</span>`).join('')}</div>` : ''}</div>`;
+    const home = homeFields(c, gs);
+    map = `<div class="opt" style="display:block"><div class="row row-wrap" style="justify-content:space-between"><div class="opt-t"><b>Feldverteilung</b><small>${c.fieldMode === 'bound' ? 'Jede Gruppe hat ein Heimfeld. Ist es belegt oder schließt es, geht es auf freien Feldern weiter (Feldwechsel).' : 'Alle Spiele werden frei auf alle Felder verteilt.'}</small></div>
+      ${seg('fieldMode', c.fieldMode, [['bound', 'Mit Heimfeld'], ['mixed', 'Alle gemischt']])}</div>
+      ${c.fieldMode === 'bound' ? `<div class="hmap">${gs.map((ids, g) => `<label class="hrow"><span class="hg">Gruppe ${LETTERS[g]}<small>${ids.length} Teams</small></span>${ic('arrowR', 'ic-s')}
+        <select class="inp" data-home="${g}" aria-label="Heimfeld Gruppe ${LETTERS[g]}">${Array.from({ length: F }, (_, f) => `<option value="${f}" ${[...home[g]][0] === f ? 'selected' : ''}>${esc(fieldName(t, f))}</option>`).join('')}</select>
+        ${home[g].size > 1 ? `<small class="muted">+ ${[...home[g]].slice(1).map(f => esc(fieldName(t, f))).join(', ')}</small>` : ''}</label>`).join('')}</div>` : ''}</div>`;
   }
-  return `<h2>Ablauf</h2><p class="lead">Felder, Zeiten und Wertung. Die Zusammenfassung unten aktualisiert sich live.</p>
+  return `<h2>Ablauf</h2><p class="lead">Felder, Hallenzeit und Wertung. Die Zusammenfassung unten aktualisiert sich live.</p>
   <div class="card"><div class="card-h"><h3>Felder</h3></div>
     ${opt('Plätze gleichzeitig', 'Wie viele Spiele laufen parallel?', stepper('fields', F, 1, { min: 1, max: 8 }))}
-    <div class="fnames">${Array.from({ length: F }, (_, f) => `<label class="fld"><span>Feld ${f + 1}</span><input class="inp" data-in="field" data-i="${f}" value="${esc(c.fieldNames[f] || '')}" placeholder="Feld ${f + 1}" maxlength="24"></label>`).join('')}</div>
+    <div class="frows">${rows}</div>
     ${map}
+    <div id="fitbox"></div>
   </div>
   <div class="card"><div class="card-h"><h3>Zeitplan</h3></div>
-    ${opt('Beginn', 'Anpfiff des ersten Spiels', `<input class="inp" type="time" data-in="cfg" data-k="start" value="${esc(c.start)}" style="width:130px">`)}
+    ${opt('Beginn', 'Anpfiff des ersten Spiels', `<input class="inp" type="time" data-in="cfg" data-k="start" value="${esc(c.start)}" style="width:140px">`)}
     ${hasGroups ? opt('Spieldauer', c.mode === 'league' ? 'Ligaspiele' : 'Gruppenspiele', stepper('dur', c.dur, 1, { min: 1, max: 90, unit: 'Min' })) : ''}
     ${opt('Pause zwischen Spielen', 'Wechselzeit', stepper('gap', c.gap, 1, { min: 0, max: 60, unit: 'Min' }))}
     ${hasKO ? opt('Spieldauer Finalrunde', 'K.o.- und Platzierungsspiele', stepper('koDur', c.koDur, 1, { min: 1, max: 90, unit: 'Min' })) : ''}
@@ -1404,15 +1722,32 @@ function stepStart(t) {
   return `<h2>Bereit zum Anpfiff</h2><p class="lead">${esc(t.name)}${t.date ? ' · ' + esc(fmtDate(t.date, true)) : ''}${t.location ? ' · ' + esc(t.location) : ''}</p>
   <div class="stats">
     <div class="stat"><small>Spiele</small><b>${i.total}</b></div>
-    <div class="stat"><small>Spiele pro Team</small><b>${i.pmin === i.pmax ? i.pmin : i.pmin + '–' + i.pmax}</b></div>
+    <div class="stat"><small>${i.G ? 'Gruppenspiele pro Team' : 'Spiele pro Team'}</small><b>${i.G ? (i.gmin === i.gmax ? i.gmin : i.gmin + '–' + i.gmax) : (i.pmin === i.pmax ? i.pmin : i.pmin + '–' + i.pmax)}</b></div>
     <div class="stat"><small>Dauer</small><b>${fmtDur(i.end - i.start)}</b></div>
     <div class="stat"><small>Ende ca.</small><b>${fmtTime(i.end)}</b></div>
   </div>
+  <div id="fitbox" style="margin-top:16px"></div>
+  ${i.notes.map(x => `<div class="note" style="margin-top:10px">${ic('info')}<div>${esc(x)}</div></div>`).join('')}
+  ${timelineHTML(t, p)}
   ${c.mode === 'groups' ? `<div class="card" style="margin-top:16px"><div class="card-h"><h3>Gruppen</h3><span class="sp"></span><span class="pill">${groupSizesText(p.groups)}</span></div>${groupPreview(t, p.groups, false)}</div>` : ''}
   ${i.bracket ? `<div class="card"><div class="card-h"><h3>Finalrunde</h3></div>${koPathHTML(i.bracket)}${i.place.length ? `<div class="muted" style="font-size:13px;margin-top:8px">+ ${i.place.map(m => m.rname).join(', ')}</div>` : ''}</div>` : ''}
   <div class="card"><div class="card-h"><h3>Die ersten Spiele</h3><span class="sp"></span><span class="pill">${c.fields} ${c.fields === 1 ? 'Feld' : 'Felder'}</span></div>
     ${slotsHTML(t, ctx, p.matches.slice(0, Math.max(6, c.fields * 3)), true)}</div>
   <button class="btn btn-primary btn-lg btn-block" style="margin-top:20px;height:64px;font-size:18px" data-a="start" id="startBtn">${ic('play')}Turnier starten</button>`;
+}
+
+function timelineHTML(t, p) {
+  const i = p.info, ms = p.matches; if (!ms.length) return '';
+  const W = i.W, T0 = Math.min(i.start, ...W.map(w => w.from)), lims = W.filter(w => w.lim).map(w => w.to);
+  const T1 = Math.max(i.end, ...lims);
+  const pct = v => ((v - T0) / (T1 - T0) * 100).toFixed(2) + '%';
+  const used = new Set(ms.map(m => m.field));
+  const ticks = []; for (let h = Math.ceil(T0 / 30) * 30; h <= T1; h += 30) ticks.push(h);
+  return `<div class="card" style="margin-top:16px"><div class="card-h"><h3>Belegung</h3><span class="sp"></span><span class="legend" style="margin:0"><span><i class="tl-k g"></i>Gruppe</span><span><i class="tl-k fwk"></i>Feldwechsel</span><span><i class="tl-k ko"></i>Finalrunde</span>${i.overCount ? '<span><i class="tl-k ov"></i>Überzeit</span>' : ''}</span></div>
+    <div class="tl">${W.map((w, f) => used.has(f) || w.lim ? `<div class="tl-row"><span class="tl-l">${esc(fieldName(t, f))}</span><div class="tl-track">
+      <i class="tl-win" style="left:${pct(Math.max(T0, w.from))};width:calc(${pct(Math.min(T1, w.to))} - ${pct(Math.max(T0, w.from))})"></i>
+      ${ms.filter(m => m.field === f).map(m => `<b class="tl-m ${m.over ? 'ov' : m.phase === 'ko' ? 'ko' : m.fw ? 'fwk' : 'g'}" style="left:${pct(m.time)};width:calc(${((m.dur) / (T1 - T0) * 100).toFixed(2)}% - 1px)" title="Spiel ${m.no} · ${fmtTime(m.time)}"></b>`).join('')}</div></div>` : '').join('')}
+      <div class="tl-row tl-ax"><span class="tl-l"></span><div class="tl-track">${ticks.map(h => `<em style="left:${pct(h)}">${fmtTime(h)}</em>`).join('')}</div></div></div></div>`;
 }
 
 /* ============ Run view ============ */
@@ -1487,7 +1822,7 @@ function mrowHTML(ctx, m) {
   const cls = side => !m.done ? '' : ws === side ? 'w' : ws ? 'lo' : '';
   let sc = `<span class="sc">${m.done ? `<span class="sc2">${m.hs}:${m.as}${m.ph != null ? `<small>n. E. ${m.ph}:${m.pa}</small>` : ''}</span>` : live ? (m.ls ? m.ls.join(':') : '0:0') : '–:–'}</span>`;
   return `<div class="mrow ${m.done ? 'done' : ''} ${live ? 'live' : ''}" data-a="openM" data-id="${m.id}" role="button" tabindex="0">
-    <div class="mt"><span class="no">${m.no}</span><span class="fd">${esc(fieldName(t, m.field))}</span><span class="tg">${tagPill(t, m)}</span></div>
+    <div class="mt"><span class="no">${m.no}</span><span class="fd">${esc(fieldName(t, m.field))}${m.over ? '<small class="ovt">Überzeit</small>' : m.fw ? '<small class="fwt">Feldwechsel</small>' : ''}</span><span class="tg">${tagPill(t, m)}</span></div>
     <div class="h"><span class="${s.h ? cls('h') : 'ph'}">${esc(s.hn)}</span>${s.hc ? `<i class="tdot" style="--c:${s.hc}"></i>` : ''}</div>
     ${sc}
     <div class="a">${s.ac ? `<i class="tdot" style="--c:${s.ac}"></i>` : ''}<span class="${s.a ? cls('a') : 'ph'}">${esc(s.an)}</span></div></div>`;
@@ -1788,7 +2123,7 @@ function addTeams(names) {
   return added;
 }
 function materializeManual(t) { const gs = teamGroups(t); t.cfg.manual = {}; gs.forEach((ids, g) => ids.forEach(id => t.cfg.manual[id] = g)); }
-const NUMK = ['groupCount', 'advance', 'bestNext', 'leagueRounds', 'leagueTop', 'fields', 'dur', 'gap', 'koDur', 'koBreak', 'pw', 'pd', 'pl'];
+const NUMK = ['groupCount', 'advance', 'bestNext', 'games', 'leagueTop', 'fields', 'dur', 'gap', 'koDur', 'koBreak', 'pw', 'pd', 'pl'];
 function setCfg(t, k, v) {
   const c = t.cfg;
   if (k === 'dist' && v === 'manual' && c.dist !== 'manual') materializeManual(t);
@@ -1815,6 +2150,21 @@ const A = {
   color(el) { const t = cur(); if (RO()) return; const x = t.teams.find(y => y.id === el.dataset.id); if (!x) return; x.color = COLORS[(COLORS.indexOf(x.color) + 1) % COLORS.length]; persist(); el.style.setProperty('--c', x.color); if (S.view === 'run') render(); },
   teamUp(el) { const t = cur(), i = t.teams.findIndex(x => x.id === el.dataset.id); if (i > 0) { [t.teams[i - 1], t.teams[i]] = [t.teams[i], t.teams[i - 1]]; persist(); render(); } },
   teamDel(el) { const t = cur(); t.teams = t.teams.filter(x => x.id !== el.dataset.id); delete t.cfg.manual[el.dataset.id]; persist(); render(); },
+  winLim(el) {
+    const t = cur(), f = +el.dataset.i, c = t.cfg; c.fieldWin = c.fieldWin || [];
+    const w = c.fieldWin[f] = Object.assign({ lim: false, from: '', to: '' }, c.fieldWin[f] || {});
+    w.lim = el.dataset.v === '1';
+    if (w.lim) { if (!w.from) w.from = c.start; if (!w.to) w.to = fmtTime(parseTime(w.from) + 90); }
+    persist(); render();
+  },
+  winQuick(el) {
+    const t = cur(), f = +el.dataset.i, c = t.cfg; const w = c.fieldWin[f]; if (!w) return;
+    if (!w.from) w.from = c.start; w.to = fmtTime(parseTime(w.from) + (+el.dataset.m)); persist(); render();
+  },
+  applySug(el) {
+    const s = (S.sug || [])[+el.dataset.i]; if (!s) return; const t = cur();
+    Object.assign(t.cfg, s.patch); persist(); render(); toast('Vorschlag übernommen: ' + s.txt.replace(/ passt alles$/, ''), 'spark');
+  },
   set(el) { const t = cur(); setCfg(t, el.dataset.k, el.dataset.v); persist(); render(); },
   inc(el) { const t = cur(), k = el.dataset.k; setCfg(t, k, (+effT(t).cfg[k] || 0) + (+el.dataset.d)); persist(); render(); },
   tog(el) { const t = cur(), k = el.dataset.k; t.cfg[k] = !t.cfg[k]; persist(); render(); },
@@ -1924,10 +2274,12 @@ document.addEventListener('input', e => {
   else if (k === 'cfg') t.cfg[el.dataset.k] = el.value;
   else if (k === 'team') { const x = t.teams.find(y => y.id === el.dataset.id); if (x) x.name = el.value; }
   else if (k === 'field') { t.cfg.fieldNames[+el.dataset.i] = el.value; }
+  else if (k === 'win') { const f = +el.dataset.i; const w = t.cfg.fieldWin[f] = Object.assign({ lim: true, from: '', to: '' }, t.cfg.fieldWin[f] || {}); if (el.value) w[el.dataset.k] = el.value; }
   persist(); updateSummary();
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'teamFilter') { S.fteam = e.target.value; render(); }
+  if (e.target.dataset && e.target.dataset.home != null) { const t = cur(); t.cfg.homeMap = t.cfg.homeMap || {}; t.cfg.homeMap[e.target.dataset.home] = +e.target.value; persist(); render(); }
   if (e.target.id === 'fileIn') {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();

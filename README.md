@@ -10,9 +10,12 @@ Einfach `index.html` öffnen oder per GitHub Pages bereitstellen und den Link te
 - **Teams**: beliebig viele (2–64), Liste einfügen, Beispielteams, Farben, Setzliste, Mischen
 - **Drei Modi**
   - *Gruppen + Finalrunde*: 1–8 Gruppen, Verteilung nach Setzliste, Reihenfolge, manuell oder Auslosung, Hin- und Rückspiel, „Weiter pro Gruppe“, beste Nächstplatzierte (z. B. beste Gruppendritte), Spiel um Platz 3, Platzierungsspiele (Platz 5, 7, 9 …)
-  - *Liga*: Jeder gegen jeden, Hin-/Rückrunde, Spiele pro Team begrenzen, optionale Finalrunde (Top 2/4/8)
+  - *Liga*: Jeder gegen jeden oder feste Anzahl Spiele, Hin-/Rückrunde, optionale Finalrunde (Top 2/4/8)
   - *K.o.-System*: gesetzt nach Teamliste, automatische Freilose
-- **Mehrere Felder** (1–8, benennbar): Gruppen fest auf Felder oder gemischt – kein Team spielt doppelt, Pausen werden möglichst eingehalten
+- **Mehrere Felder** (1–8, benennbar) mit **eigener Hallenzeit pro Feld** (von/bis, Schnellwahl 45/60/90/120 Min): Spiele werden nur im gebuchten Zeitfenster angesetzt
+- **Heimfeld je Gruppe**: Ist das Feld belegt oder schließt es, spielt die Gruppe auf freien Feldern weiter (Feldwechsel) – kein Team spielt doppelt, Pausen werden möglichst eingehalten
+- **Passt-Prüfung**: „Passt: Ende 11:28, Puffer 12 Min“ oder Warnung mit Vorschlägen zum Antippen (kürzere Spielzeit, weniger Spiele, ohne Platzierungsspiele …)
+- **Spiele pro Team**: „Jeder gegen jeden“ oder eine feste Anzahl – jedes Team spielt genau gleich viele Spiele
 - **Zeitplan**: Beginn, Spieldauer, Pausen, eigene Dauer für die Finalrunde, Pause davor, Verspätung ±5 Min.
 - **Wertung**: Punkte frei wählbar (Standard 3/1/0), Tiebreak „Tordifferenz“ oder „Direkter Vergleich“ zuerst
 - **Live-Ansicht**: Anzeigetafel pro Feld, Spieluhr mit Countdown und Abpfiff-Signal, nächste Spiele, letzte Ergebnisse, Siegerpodest mit Konfetti
@@ -26,3 +29,5 @@ Einfach `index.html` öffnen oder per GitHub Pages bereitstellen und den Link te
 ## Hosting
 
 Die Datei `index.html` in ein GitHub-Repository legen und GitHub Pages aktivieren – fertig. Keine Build-Schritte nötig.
+
+Die App ist eine PWA (Manifest + Service Worker) und funktioniert nach dem ersten Aufruf auch offline in der Halle.
