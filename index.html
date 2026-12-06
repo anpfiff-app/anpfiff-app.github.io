@@ -692,7 +692,7 @@ const DEF_CFG = {
   mode: 'groups', groupCount: 2, dist: 'seed', manual: {}, groupDouble: false, advance: 2, bestNext: 0, third: true, placement: false,
   leagueDouble: false, leagueFinal: false, leagueTop: 4, gamesMode: 'rr', games: 4,
   fields: 2, fieldNames: [], fieldWin: [], homeMap: {}, fieldMode: 'bound', start: '10:00', dur: 10, gap: 2, koDur: 12, koBreak: 10,
-  pw: 3, pd: 1, pl: 0, tiebreak: 'gd'
+  pw: 3, pd: 1, pl: 0, tiebreak: 'gd', autoDur: false, autoMax: 12
 };
 const pad2 = n => String(n).padStart(2, '0');
 const parseTime = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? (+m[1]) * 60 + (+m[2]) : 600; };
@@ -1003,12 +1003,42 @@ function sanitizeCfg(t) {
     const gs = teamGroups(t), minSize = Math.max(2, Math.min(...gs.map(g => g.length)));
     c.games = clamp(c.games | 0, 1, Math.max(1, 2 * (minSize - 1)));
   }
+  c.autoDur = !!c.autoDur; c.autoMax = clamp((c.autoMax | 0) || 12, 3, 90);
   ['dur', 'gap', 'koDur', 'koBreak'].forEach(k => { c[k] = clamp(c[k] | 0, k === 'dur' || k === 'koDur' ? 1 : 0, 180); });
 }
 
 /* Build complete plan */
 function effT(t) { const tt = Object.assign({}, t, { cfg: Object.assign({}, t.cfg) }); sanitizeCfg(tt); return tt; }
+// Spielzeit automatisch: längste Spieldauer (≤ Maximum), bei der alles in die Hallenzeit passt
 function buildPlan(t, noSug) {
+  if (!t.cfg.autoDur) return buildPlanRaw(t, noSug);
+  const mx = clamp((t.cfg.autoMax | 0) || 12, 3, 90);
+  const mk = d => Object.assign({}, t, { cfg: Object.assign({}, t.cfg, { autoDur: false, dur: d, koDur: d }) });
+  for (let d = mx; d >= 3; d--) {
+    const p = buildPlanRaw(mk(d), true);
+    if (p.errors.length) return buildPlanRaw(mk(d), noSug);
+    if (p.info.overCount === 0) { p.info.autoDur = d; return p; }
+  }
+  const p = buildPlanRaw(mk(3), true); p.info.autoDur = 3; p.info.autoFail = true;
+  if (!noSug) p.info.sug = autoSuggest(t);
+  return p;
+}
+// Vorschläge im Automatik-Modus: weniger Spiele / ohne Extras – die Spielzeit rechnet die App dann selbst
+function autoSuggest(t) {
+  const c = t.cfg, out = [], gs = teamGroups(effT(t));
+  const tryA = patch => { const p = buildPlan(Object.assign({}, t, { cfg: Object.assign({}, c, patch) }), true); return !p.errors.length && !p.info.autoFail ? p : null; };
+  if (c.mode !== 'ko') {
+    const cur = c.gamesMode === 'fixed' ? c.games : Math.max(1, Math.min(...gs.map(g => g.length - 1)));
+    const all = []; for (let N = cur - 1; N >= 2; N--) all.push(N);
+    const fair = all.filter(N => gs.every(g => (g.length * N) % 2 === 0));
+    for (const N of fair.concat(all.filter(N => !fair.includes(N)))) { const p = tryA({ gamesMode: 'fixed', games: N }); if (p) { out.push({ txt: `Mit ${N} Spielen pro Team passt alles (${p.info.autoDur} Min Spielzeit)`, patch: { gamesMode: 'fixed', games: N }, end: p.info.end }); break; } }
+  }
+  const ex = {}; if (c.mode === 'groups' && c.placement) ex.placement = false; if (c.third) ex.third = false;
+  if (Object.keys(ex).length) { const p = tryA(ex); if (p) out.push({ txt: `Ohne ${[ex.placement === false && 'Platzierungsspiele', ex.third === false && 'Spiel um Platz 3'].filter(Boolean).join(' und ')} passt alles (${p.info.autoDur} Min Spielzeit)`, patch: ex, end: p.info.end }); }
+  if (c.gap > 1 || c.koBreak > 5) { const patch = { gap: Math.min(c.gap, 1), koBreak: Math.min(c.koBreak, 5) }; const p = tryA(patch); if (p) out.push({ txt: `Mit kürzeren Pausen passt alles (${p.info.autoDur} Min Spielzeit)`, patch, end: p.info.end }); }
+  return out;
+}
+function buildPlanRaw(t, noSug) {
   t = effT(t);
   const c = t.cfg, n = t.teams.length, errors = [];
   const F = c.fields;
@@ -1434,6 +1464,7 @@ function render() {
   app.className = S.view === 'run' ? 'run' : 'v-' + S.view;
   app.innerHTML = h;
   S.anim = false;
+  if (!S.viewer) { try { localStorage.setItem(LS + ':ui', JSON.stringify({ view: S.view, step: S.step, tab: S.tab, cur: S.db.current })); } catch (e) { } }
   updateSummary();
   if (S.beamer) renderBeamer();
   if (S.view === 'run' && t) {
@@ -1528,7 +1559,7 @@ function summaryOf(t) {
   const i = p.info;
   const base = `${i.total} Spiele · ${i.G ? (i.gmin === i.gmax ? i.gmin : i.gmin + '–' + i.gmax) + ' Gruppenspiele/Team' : (i.pmin === i.pmax ? i.pmin : i.pmin + '–' + i.pmax) + ' Spiele/Team'} · ${fmtTime(i.start)}–${fmtTime(i.end)} Uhr`;
   if (i.overCount) return { bad: false, warn: true, p, txt: `Passt nicht in die Hallenzeit: ${i.overCount} ${i.overCount === 1 ? 'Spiel' : 'Spiele'} / ${i.excess} Min zu viel` };
-  return { bad: false, p, txt: base + (i.allLim ? ` · Puffer ${i.buffer} Min` : '') };
+  return { bad: false, p, txt: (i.autoDur ? `${i.autoDur} Min Spielzeit · ` : '') + base + (i.allLim ? ` · Puffer ${i.buffer} Min` : '') };
 }
 function fitHTML(i) {
   if (i.overCount) {
@@ -1552,7 +1583,7 @@ function updateSummary() {
   el.className = 'sum' + (s.bad ? ' bad' : s.warn ? ' warn' : '');
   el.innerHTML = ic(s.bad || s.warn ? 'alert' : 'bolt') + `<span>${esc(s.txt)}</span>`;
   const fb = $('#fitbox'); if (fb) fb.innerHTML = s.bad ? '' : fitHTML(s.p.info);
-  const tc = effT(cur()).cfg;
+  const tc = effT(cur()).cfg; if (s.p && s.p.info && s.p.info.autoDur) { tc.dur = tc.koDur = s.p.info.autoDur; }
   document.querySelectorAll('[data-cap]').forEach(el2 => { el2.textContent = capText(tc, +el2.dataset.cap); });
   const b = $('#startBtn'); if (b) b.disabled = s.bad;
   const b2 = $('#startBtn2'); if (b2) b2.disabled = s.bad;
@@ -1673,6 +1704,14 @@ function stepFlow(t) {
   t = effT(t); const c = t.cfg, gs = teamGroups(t), G = gs.length, F = c.fields;
   const plan = buildPlan(t), hasKO = !!plan.info.bracket, hasGroups = c.mode !== 'ko';
   const W = fieldWindows(c);
+  const AD = plan.info && plan.info.autoDur;
+  const ce = AD ? Object.assign({}, c, { dur: AD, koDur: AD }) : c;
+  const autoRow = `${opt('Spielzeit automatisch berechnen', 'Die App wählt die längste Spieldauer, mit der alle Spiele in die Hallenzeit passen.', toggle('autoDur', c.autoDur))}
+    ${c.autoDur ? `${opt('Maximale Spieldauer', 'Länger als das wird kein Spiel.', stepper('autoMax', c.autoMax, 1, { min: 3, max: 90, unit: 'Min' }))}
+      <div class="note" style="margin:2px 0 12px">${ic(plan.info.autoFail ? 'alert' : 'check')}<div>${plan.info.autoFail ? 'Selbst mit 3 Min Spielzeit passt es nicht – weniger Spiele pro Team oder mehr Hallenzeit einplanen.' : `Ergebnis: <b>${AD} Min</b> pro Spiel${hasKO ? ' (auch in der Finalrunde)' : ''}.`}</div></div>` : ''}`;
+  const target = hasGroups ? `<div class="card"><div class="card-h"><h3>Ziel</h3></div>
+    ${gamesBlock(t, gs, plan, c.mode === 'league' ? 'leagueDouble' : 'groupDouble')}
+    ${autoRow}</div>` : `<div class="card"><div class="card-h"><h3>Ziel</h3></div>${autoRow}</div>`;
   const rows = Array.from({ length: F }, (_, f) => {
     const w = c.fieldWin[f] || {}, lim = !!w.lim;
     return `<div class="frow ${lim ? 'lim' : ''}"><div class="frow-h"><span class="fnum">${f + 1}</span>
@@ -1681,7 +1720,7 @@ function stepFlow(t) {
       ${lim ? `<div class="frow-w"><label class="tfl"><span>von</span><input class="inp" type="time" data-in="win" data-i="${f}" data-k="from" value="${esc(w.from || c.start)}"></label>
         <label class="tfl"><span>bis</span><input class="inp" type="time" data-in="win" data-i="${f}" data-k="to" value="${esc(w.to || fmtTime(W[f].to))}"></label>
         <div class="quick">${[45, 60, 90, 120].map(m => `<button class="chip ${W[f].to - W[f].from === m ? 'on' : ''}" data-a="winQuick" data-i="${f}" data-m="${m}">${m}′</button>`).join('')}</div></div>` : ''}
-      <div class="cap">${ic('clock', 'ic-s')}<span data-cap="${f}">${esc(capText(c, f))}</span></div></div>`;
+      <div class="cap">${ic('clock', 'ic-s')}<span data-cap="${f}">${esc(capText(ce, f))}</span></div></div>`;
   }).join('');
   let map = '';
   if (c.mode === 'groups' && G >= 2) {
@@ -1692,18 +1731,19 @@ function stepFlow(t) {
         <select class="inp" data-home="${g}" aria-label="Heimfeld Gruppe ${LETTERS[g]}">${Array.from({ length: F }, (_, f) => `<option value="${f}" ${[...home[g]][0] === f ? 'selected' : ''}>${esc(fieldName(t, f))}</option>`).join('')}</select>
         ${home[g].size > 1 ? `<small class="muted">+ ${[...home[g]].slice(1).map(f => esc(fieldName(t, f))).join(', ')}</small>` : ''}</label>`).join('')}</div>` : ''}</div>`;
   }
-  return `<h2>Ablauf</h2><p class="lead">Felder, Hallenzeit und Wertung. Die Zusammenfassung unten aktualisiert sich live.</p>
+  return `<h2>Ablauf</h2><p class="lead">Hallenzeit pro Feld und Spiele pro Team eingeben – die App rechnet aus, wie alles passt.</p>
+  ${target}
   <div class="card"><div class="card-h"><h3>Felder</h3></div>
     ${opt('Plätze gleichzeitig', 'Wie viele Spiele laufen parallel?', stepper('fields', F, 1, { min: 1, max: 8 }))}
     <div class="frows">${rows}</div>
     ${map}
-    <div id="fitbox"></div>
   </div>
+  <div id="fitbox"></div>
   <div class="card"><div class="card-h"><h3>Zeitplan</h3></div>
     ${opt('Beginn', 'Anpfiff des ersten Spiels', `<input class="inp" type="time" data-in="cfg" data-k="start" value="${esc(c.start)}" style="width:140px">`)}
-    ${hasGroups ? opt('Spieldauer', c.mode === 'league' ? 'Ligaspiele' : 'Gruppenspiele', stepper('dur', c.dur, 1, { min: 1, max: 90, unit: 'Min' })) : ''}
+    ${c.autoDur ? opt('Spieldauer', 'Automatisch berechnet (siehe „Ziel“)', `<b class="autoval">${AD} Min</b>`) : hasGroups ? opt('Spieldauer', c.mode === 'league' ? 'Ligaspiele' : 'Gruppenspiele', stepper('dur', c.dur, 1, { min: 1, max: 90, unit: 'Min' })) : ''}
     ${opt('Pause zwischen Spielen', 'Wechselzeit', stepper('gap', c.gap, 1, { min: 0, max: 60, unit: 'Min' }))}
-    ${hasKO ? opt('Spieldauer Finalrunde', 'K.o.- und Platzierungsspiele', stepper('koDur', c.koDur, 1, { min: 1, max: 90, unit: 'Min' })) : ''}
+    ${hasKO && !c.autoDur ? opt('Spieldauer Finalrunde', 'K.o.- und Platzierungsspiele', stepper('koDur', c.koDur, 1, { min: 1, max: 90, unit: 'Min' })) : ''}
     ${hasKO && hasGroups ? opt('Pause vor der Finalrunde', 'Zeit für Siegerehrung der Gruppen, Umbau …', stepper('koBreak', c.koBreak, 5, { min: 0, max: 120, unit: 'Min' })) : ''}
   </div>
   ${hasGroups ? `<div class="card"><div class="card-h"><h3>Wertung</h3></div>
@@ -2123,7 +2163,7 @@ function addTeams(names) {
   return added;
 }
 function materializeManual(t) { const gs = teamGroups(t); t.cfg.manual = {}; gs.forEach((ids, g) => ids.forEach(id => t.cfg.manual[id] = g)); }
-const NUMK = ['groupCount', 'advance', 'bestNext', 'games', 'leagueTop', 'fields', 'dur', 'gap', 'koDur', 'koBreak', 'pw', 'pd', 'pl'];
+const NUMK = ['autoMax', 'groupCount', 'advance', 'bestNext', 'games', 'leagueTop', 'fields', 'dur', 'gap', 'koDur', 'koBreak', 'pw', 'pd', 'pl'];
 function setCfg(t, k, v) {
   const c = t.cfg;
   if (k === 'dist' && v === 'manual' && c.dist !== 'manual') materializeManual(t);
@@ -2181,6 +2221,7 @@ const A = {
   start() {
     const t = cur(); sanitizeCfg(t); const p = buildPlan(t);
     if (p.errors.length) { toast(p.errors[0], 'alert'); return; }
+    if (p.info.autoDur) { t.cfg.dur = t.cfg.koDur = p.info.autoDur; }
     t.groups = p.groups; t.matches = p.matches; t.started = true; t.startedAt = Date.now(); t.delay = 0; t.confetti = 0;
     persist(); S.view = 'run'; S.tab = 'live'; S.anim = true; render(); scrollTo(0, 0); toast('Anpfiff! Viel Spaß beim Turnier.', 'ball');
   },
@@ -2314,6 +2355,15 @@ window.addEventListener('hashchange', async () => { if (await loadFromHash()) { 
 (async function init() {
   let th = 'dark'; try { th = localStorage.getItem(LST) || 'dark'; } catch (e) { }
   setTheme(th);
+  // Nach dem Neuladen dort weitermachen, wo man war (Einrichtung, Schritt, Tab)
+  try {
+    const u = JSON.parse(localStorage.getItem(LS + ':ui') || 'null');
+    const t = u && S.db.list.find(x => x.id === (u.cur || S.db.current));
+    if (t && u.view !== 'home') {
+      S.db.current = t.id; S.view = t.started ? 'run' : 'setup';
+      S.step = clamp(u.step | 0, 0, 3); if (u.tab) S.tab = u.tab;
+    }
+  } catch (e) { }
   await loadFromHash();
   render();
   setInterval(tick, 500);
