@@ -31,3 +31,19 @@ Einfach `index.html` öffnen oder per GitHub Pages bereitstellen und den Link te
 Die Datei `index.html` in ein GitHub-Repository legen und GitHub Pages aktivieren – fertig. Keine Build-Schritte nötig.
 
 Die App ist eine PWA (Manifest + Service Worker) und funktioniert nach dem ersten Aufruf auch offline in der Halle.
+
+## Live-Modus (mehrere Geräte)
+
+Turnierleitung, Schiris und Zuschauer arbeiten gleichzeitig mit demselben Turnier – in Echtzeit über Firebase Realtime Database.
+
+- **Turnierleitung:** Im laufenden Turnier „Live schalten“ (Menü oder Karte im Live-Tab). Es erscheinen zwei Links mit QR-Code:
+  - **Schiri-Link** – ein Link für alle Schiris. Jeder wählt „sein“ Feld, startet/pausiert die Spieluhr (Hupe am Ende) und trägt Tore live ein; KO-Spiele mit Elfmeter-/Neunmeterschießen. „Schiri-Link erneuern“ macht alte Links sofort ungültig.
+  - **Zuschauer-Link** – Spielplan, Ergebnisse, Tabellen und Finalrunde aktualisieren sich automatisch, ohne Bearbeitungsmöglichkeit.
+- Die Turnierleitung behält die volle Kontrolle (Korrekturen, Teamnamen, Verspätung, Neuplanung). Ergebnisse der Schiris erscheinen sofort.
+- Pfeift schon ein anderes Gerät ein Spiel, erscheint ein Hinweis mit „Trotzdem übernehmen“.
+- Ohne Netz werden Eingaben zwischengespeichert und automatisch nachgesendet („Offline – wird nachgesendet“).
+- „Live beenden“ trennt alle Geräte; das Turnier bleibt auf dem Gerät der Turnierleitung erhalten.
+
+**Einrichtung (einmalig):** Firebase-Projekt anlegen, *Realtime Database* und *Authentication → Anonym* aktivieren, die Regeln aus `database.rules.json` einspielen und in `index.html` die Werte in `FIREBASE_CONFIG` (`__API_KEY__`, `__AUTH_DOMAIN__`, `__DB_URL__`, `__PROJECT_ID__`, `__APP_ID__`) ersetzen. Das Firebase-SDK wird nur geladen, wenn der Live-Modus genutzt wird – die Offline-App bleibt unberührt.
+
+Zum Testen ohne Firebase: `index.html?mock=1` simuliert den Server (inkl. Sicherheitsregeln) zwischen Tabs desselben Browsers.

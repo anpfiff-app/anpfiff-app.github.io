@@ -428,7 +428,7 @@ button.gchip::after{content:"→";margin-left:auto;color:var(--mut);font-size:12
 
 /* Toast */
 #toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + var(--tabh) + env(safe-area-inset-bottom));z-index:100;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
-body.has-sheet #toasts{top:calc(14px + env(safe-area-inset-top));bottom:auto}
+body.is-ref #toasts,body.has-sheet #toasts{top:calc(14px + env(safe-area-inset-top));bottom:auto}
 .toast{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:var(--tx);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);animation:toastIn .3s cubic-bezier(.2,.9,.25,1)}
 .toast .ic{color:var(--bg)}
 .toast.out{opacity:0;transform:translateY(8px);transition:.3s}
@@ -556,6 +556,131 @@ body.has-sheet #toasts{top:calc(14px + env(safe-area-inset-top));bottom:auto}
   .tl-row{grid-template-columns:52px 1fr;gap:6px}
   .mrow .fd small{display:inline;margin-left:6px}
   .hrow select.inp{flex:1}
+}
+
+/* ===== Live ===== */
+.lpill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:99px;font-size:12.5px;font-weight:800;white-space:nowrap;border:1px solid;flex:none}
+.lpill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.lpill.on{color:var(--acc2-tx);background:rgba(45,227,138,.1);border-color:rgba(45,227,138,.35)}
+.lpill.on i{animation:blink 1.4s infinite;box-shadow:0 0 0 3px rgba(45,227,138,.18)}
+.lpill.off{color:var(--warn);background:rgba(255,184,77,.1);border-color:rgba(255,184,77,.35)}
+.lcta{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r);margin-bottom:16px;border:1px solid rgba(200,255,61,.28);background:linear-gradient(100deg,rgba(200,255,61,.10),rgba(45,227,138,.05) 60%,transparent)}
+.lcta.on{border-color:rgba(45,227,138,.35);background:linear-gradient(100deg,rgba(45,227,138,.12),transparent)}
+.lcta b{display:block;font:italic 800 20px/1.1 var(--fc);text-transform:uppercase}
+.lcta small{display:block;color:var(--tx2);font-size:13px;margin-top:3px}
+.lic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--acc);color:var(--acc-ink)}
+.lic.view{background:var(--acc2)}
+.lcta.on .lic{background:var(--acc2)}
+.vbar.vlive{background:linear-gradient(90deg,rgba(255,98,98,.12),rgba(45,227,138,.06));border-color:rgba(255,98,98,.3)}
+.ldot{width:10px;height:10px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 4px rgba(255,98,98,.2);animation:blink 1.2s infinite;flex:none}
+.note.warn{background:rgba(255,184,77,.08);border-color:rgba(255,184,77,.35)}
+.note.warn .ic{color:var(--warn)}
+.clock.paused{color:var(--warn);background:rgba(255,184,77,.12)}
+.modal.wide{width:min(880px,100%)}
+.lm-h{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.lm-h .modal-ic{margin:0;flex:none}
+.lm-h>div:nth-child(2){flex:1;min-width:0}
+.lm-h h3{margin:0}
+.lm-h p{font-size:13.5px;margin-top:4px}
+.lm-h p .ok{color:var(--acc2-tx)}.lm-h p .off{color:var(--warn)}
+.lm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lcard{border:1px solid var(--line2);border-radius:20px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+.lcard-h{display:flex;gap:12px;align-items:flex-start}
+.lcard-h b{display:block;font:italic 800 22px/1.05 var(--fc);text-transform:uppercase}
+.lcard-h small{display:block;font-size:13px;color:var(--tx2);margin-top:4px;line-height:1.4}
+.qrbox{background:#fff;border-radius:16px;padding:10px;width:min(220px,70%);align-self:center;box-shadow:0 14px 34px -18px rgba(0,0,0,.6)}
+.qr{display:block;width:100%;height:auto}
+.lcard .share-link{margin:0}
+.lcard .share-link .inp{height:42px;font-size:12px}
+.lbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lbtns .btn:only-child{grid-column:1/-1}
+.lrot{align-self:center}
+.lm-act{align-items:center}
+/* Referee app */
+.ref .top-title{border-left:0;padding-left:4px}
+.rstate{max-width:520px;margin:40px auto;text-align:center;padding:34px 22px;border-radius:24px;border:1px solid var(--line2);background:var(--surface)}
+.rstate-ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin:0 auto 16px;background:rgba(200,255,61,.12);color:var(--acc-tx)}
+.rstate-ic .ic{width:30px;height:30px}
+.rstate.bad .rstate-ic{background:rgba(255,98,98,.12);color:var(--danger)}
+.rstate.pulse .rstate-ic{animation:blink 1.6s infinite}
+.rstate h2{font:italic 800 34px/1 var(--fc);text-transform:uppercase;margin-bottom:10px}
+.rstate p{color:var(--tx2);font-size:15.5px}
+.rpick{max-width:620px;margin:0 auto;padding-top:6px}
+.rpick h1{font:italic 800 clamp(46px,12vw,72px)/.92 var(--fc);text-transform:uppercase;margin:18px 0 12px}
+.rpick h1 em{color:var(--acc-tx)}
+[data-theme=dark] .rpick h1 em{background:linear-gradient(95deg,#c8ff3d,#2de38a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.rpick>p{color:var(--tx2);margin-bottom:22px}
+.rfields{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.rfbtn{display:flex;align-items:center;gap:16px;width:100%;min-height:96px;padding:16px 18px;border-radius:22px;border:1px solid var(--line2);background:linear-gradient(180deg,var(--solid2),var(--solid));text-align:left;transition:transform .12s,border-color .2s;box-shadow:var(--shadow);color:var(--tx)}
+.rfbtn:hover{border-color:var(--acc)}
+.rfbtn:active{transform:scale(.98)}
+.rfn{width:62px;height:62px;border-radius:18px;flex:none;display:grid;place-items:center;font:italic 800 38px/1 var(--fc);background:var(--acc);color:var(--acc-ink);box-shadow:0 10px 26px -10px rgba(200,255,61,.7)}
+.rft{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rft b{font:italic 800 26px/1 var(--fc);text-transform:uppercase}
+.rft small{font-size:13.5px;color:var(--tx2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rft em{font-style:normal;font-size:12px;color:var(--mut);font-weight:700}
+.rfbtn>.ic{color:var(--mut)}
+.rsw{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
+.rsw::-webkit-scrollbar{display:none}
+.rsw .chip{height:44px;padding:0 18px;font-size:14px;flex:none}
+.rm{border-radius:26px;border:1px solid var(--line2);background:linear-gradient(180deg,var(--solid2),var(--solid));padding:16px 16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;max-width:640px;margin:0 auto}
+.rm::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 45% at 50% -5%,rgba(200,255,61,.11),transparent 70%)}
+.rm.running{border-color:rgba(45,227,138,.45)}
+.rm>*{position:relative}
+.rm-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--tx2);font-weight:600}
+.rm-meta b{color:var(--tx)}
+.rlock{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(255,184,77,.1);border:1px solid rgba(255,184,77,.4)}
+.rlock>.ic{color:var(--warn)}
+.rlock>div{flex:1;min-width:180px}
+.rlock b{display:block;font-size:14px}
+.rlock small{display:block;font-size:12.5px;color:var(--tx2)}
+.rlock .btn{border-color:rgba(255,184,77,.5)}
+.rclock{text-align:center;margin:14px 0 10px}
+.rcl{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.rclock b{display:inline-block;font:800 92px/1 var(--fc);font-variant-numeric:tabular-nums;letter-spacing:.01em;padding:4px 18px;border-radius:20px}
+.rclock b.run{color:var(--acc-tx)}
+.rclock b.paused{color:var(--warn)}
+.rclock b.over{color:var(--danger);background:rgba(255,98,98,.1)}
+.rcbs{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.rcb{height:64px;flex:1;max-width:380px;border-radius:18px;font-size:18px;font-weight:800;gap:10px}
+.rcb .ic{width:24px;height:24px}
+.rcb.go{background:var(--acc);color:var(--acc-ink);box-shadow:0 12px 30px -12px rgba(200,255,61,.8)}
+.rcb.pause{background:rgba(255,184,77,.14);color:var(--warn);border:1px solid rgba(255,184,77,.45)}
+.rcb.sm{flex:0 0 64px;background:var(--surface2);color:var(--tx2);border:1px solid var(--line2)}
+.rteams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}
+.rteam{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;text-align:center}
+.rteam .tag-c{width:44px;height:6px;border-radius:9px}
+.rnm{font:800 22px/1.05 var(--fc);text-transform:uppercase;height:48px;display:flex;align-items:center;justify-content:center;width:100%}
+.rnm span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rnm.long{font-size:18px}
+.rteam{justify-content:flex-start}
+.rnm.ph{color:var(--mut);font-style:italic;font-size:17px}
+.rdig{font:800 112px/1 var(--fc);font-variant-numeric:tabular-nums;width:100%;max-width:170px;height:132px;display:grid;place-items:center;border-radius:22px;background:rgba(0,0,0,.4);border:1px solid var(--line);box-shadow:inset 0 -26px 40px -26px rgba(0,0,0,.6)}
+[data-theme=light] .rdig{background:#0f1a15;color:#eef4ef}
+.rcolon{font:800 64px/132px var(--fc);color:var(--mut);margin-top:74px}
+.rpm{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;width:100%;max-width:170px}
+.rbtn{height:72px;border-radius:20px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line2);color:var(--tx);transition:transform .08s}
+.rbtn .ic{width:30px;height:30px;stroke-width:2.6}
+.rbtn.plus{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);box-shadow:0 10px 24px -12px rgba(200,255,61,.8)}
+.rbtn:active:not(:disabled){transform:scale(.92)}
+.rend{height:64px;margin-top:18px;font-size:18px;border-radius:18px}
+.rm .pens{margin-top:16px}
+.rnext{padding:4px 16px}
+.rnext .nrow:first-child{border-top:0}
+.rall{display:grid;gap:14px}
+@media (max-width:760px){
+  .lm-grid{grid-template-columns:1fr}
+  .lcta{flex-wrap:wrap}
+  .lcta .btn{width:100%}
+  .lpill{height:32px;padding:0 10px;font-size:11.5px}
+  .lpill span{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+  .top-act .lpill+.ib{display:none}
+  .lpill .lpx{display:none}
+  .rclock b{font-size:84px}
+  .rdig{font-size:96px;height:116px}
+  .rcolon{line-height:116px;font-size:52px;margin-top:74px}
+  .rnm{font-size:20px}.rnm.long{font-size:16.5px}
+  .modal.wide{padding:18px}
 }
 /* Mobile */
 @media (max-width:860px){
@@ -1394,7 +1519,9 @@ const IC = {
   rr: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
   bolt: 'M13 2 3 14h9l-1 8 10-12h-9z',
   send: 'm22 2-7 20-4-9-9-4zM22 2 11 13',
-  arrowR: 'M5 12h14M13 6l6 6-6 6'
+  arrowR: 'M5 12h14M13 6l6 6-6 6',
+  pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+  whistle: '<path d="M3 13.5a5.5 5.5 0 0 0 10.6 2H16l6-3.5V8H8.5A5.5 5.5 0 0 0 3 13.5z"/><circle cx="8.5" cy="13.5" r="1.6"/><path d="M12 4.5V2M16 5.5l1.5-2M8 5.5 6.5 3.5"/>'
 };
 function ic(n, cls = '') { const c = IC[n] || ''; return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c[0] === '<' ? c : `<path d="${c}"/>`}</svg>`; }
 const MARK = `<span class="brand-mark">${ic('ball')}</span>`;
@@ -1406,9 +1533,9 @@ function loadDB() {
   return { list: [], current: null };
 }
 const S = { db: loadDB(), view: 'home', step: 0, tab: 'live', filter: 'all', fteam: '', sheet: null, menu: false, viewer: null, viewerAt: 0, paste: false, beamer: false, anim: true };
-const cur = () => S.viewer || S.db.list.find(t => t.id === S.db.current) || null;
+const cur = () => S.view === 'ref' ? (typeof Live !== 'undefined' ? Live.t : null) : (S.viewer || S.db.list.find(t => t.id === S.db.current) || null);
 const RO = () => !!S.viewer;
-function persist() { if (S.viewer) return; const t = cur(); if (t) t.updated = Date.now(); try { localStorage.setItem(LS, JSON.stringify(S.db)); } catch (e) { toast('Speichern fehlgeschlagen (Speicher voll?)', 'alert'); } }
+function persist() { if (typeof Live !== 'undefined' && Live.room) Live.push(); if (S.viewer || S.view === 'ref') return; persistLocal(); }
 const app = $('#app');
 
 /* ============ Formatting ============ */
@@ -1422,13 +1549,13 @@ function tagOf(t, m, long) {
   return long ? m.rname : m.tag;
 }
 function tagPill(t, m) { return `<span class="pill ${m.phase === 'ko' ? (m.tag === 'Finale' ? 'acc' : 'grn') : ''}">${esc(tagOf(t, m))}</span>`; }
-function isLive(m) { return !!m.clockStart && !m.done; }
-function clockState(m, now = Date.now()) {
+function isLive(m) { return !m.done && (!!m.clockStart || (m.elapsed || 0) > 0); }
+function clockState(m, now = nowS()) {
   const total = (m.dur || 10) * 60;
-  if (!m.clockStart) { return { txt: pad2(Math.floor(total / 60)) + ':' + pad2(total % 60), cls: '' }; }
-  const el = Math.floor((now - m.clockStart) / 1000), rem = total - el;
-  if (rem >= 0) return { txt: pad2(Math.floor(rem / 60)) + ':' + pad2(rem % 60), cls: 'run' };
-  const o = -rem; return { txt: '+' + pad2(Math.floor(o / 60)) + ':' + pad2(o % 60), cls: 'over' };
+  if (!m.clockStart && !((m.elapsed || 0) > 0)) { return { txt: pad2(Math.floor(total / 60)) + ':' + pad2(total % 60), cls: '' }; }
+  const el = Math.max(0, Math.floor((m.elapsed || 0) + (m.clockStart ? (now - m.clockStart) / 1000 : 0))), rem = total - el, ps = m.clockStart ? '' : ' paused';
+  if (rem >= 0) return { txt: pad2(Math.floor(rem / 60)) + ':' + pad2(rem % 60), cls: 'run' + ps };
+  const o = -rem; return { txt: '+' + pad2(Math.floor(o / 60)) + ':' + pad2(o % 60), cls: 'over' + ps };
 }
 function statusOf(t) {
   if (!t.started) return { txt: 'Einrichtung', cls: '' };
@@ -1455,6 +1582,9 @@ function confirmBox({ title, text, ok = 'OK', danger = false, icon = 'alert' }) 
 
 /* ============ Rendering: shell ============ */
 function render() {
+  document.body.classList.toggle('is-ref', S.view === 'ref');
+  if (S.view === 'ref') { app.className = 'run ref'; app.innerHTML = viewRef(); S.anim = false; return; }
+  if (typeof Live !== 'undefined' && Live.role === 'view' && !S.viewer) { app.className = 'v-live'; app.innerHTML = liveStateView(); return; }
   const t = cur();
   if (S.view !== 'home' && !t) S.view = 'home';
   let h;
@@ -1487,6 +1617,7 @@ function hdr(t) {
   tabs.push(['teams', 'Teams', 'users']);
   const tabsH = tabs.map(([k, l, i]) => `<button class="tab ${S.tab === k ? 'on' : ''}" role="tab" aria-selected="${S.tab === k}" data-a="tab" data-v="${k}">${ic(i)}<span>${l}</span>${k === 'live' && live ? '<i class="dot"></i>' : ''}</button>`).join('');
   const menu = S.menu ? `<div class="menu" role="menu">
+      <button data-a="${t.live ? 'liveModal' : 'liveOn'}">${ic('live')}${t.live ? 'Live &amp; Teilen' : 'Live schalten'}</button>
       <button data-a="theme" class="m-only">${ic(theme)}${document.documentElement.dataset.theme === 'light' ? 'Dunkles Design' : 'Helles Design'}</button>
       <button data-a="print">${ic('print')}Drucken / PDF</button>
       <button data-a="export">${ic('download')}Export (JSON)</button>
@@ -1496,6 +1627,7 @@ function hdr(t) {
   return `<header class="top"><div class="wrap top-in"><button class="brand" data-a="home" aria-label="Zur Übersicht">${MARK}<span class="brand-txt">Anpfiff</span></button>
     <div class="top-title"><b>${esc(t.name)}</b><span>${meta}</span></div>
     <div class="top-act">
+      ${(t.live && !RO()) || (RO() && Live.role === 'view') ? pillHTML() : ''}
       ${RO() ? '' : `<button class="ib lbl" data-a="share" title="Teilen">${ic('share')}<span>Teilen</span></button>`}
       <button class="ib lbl" data-a="beamer" title="Beamer-Ansicht">${ic('tv')}<span>Beamer</span></button>
       ${themeBtn}
@@ -1794,7 +1926,9 @@ function timelineHTML(t, p) {
 function viewRun(t) {
   const ctx = makeCtx(t);
   let h = '';
-  if (RO()) {
+  if (RO() && Live.role === 'view') {
+    h += `<div class="vbar vlive"><i class="ldot"></i><div class="f1"><b>Live-Ansicht</b> · aktualisiert sich automatisch · nur lesen</div></div>`;
+  } else if (RO()) {
     const at = new Date(S.viewerAt || Date.now());
     h += `<div class="vbar">${ic('eye')}<div class="f1"><b>Zuschauer-Ansicht</b> · Stand ${pad2(at.getHours())}:${pad2(at.getMinutes())} Uhr${at.toDateString() !== new Date().toDateString() ? ', ' + at.toLocaleDateString('de-DE') : ''} · nur lesen</div><button class="btn btn-sm btn-primary" data-a="adopt">${ic('download', 'ic-s')}Als eigenes Turnier übernehmen</button></div>`;
   }
@@ -1836,6 +1970,8 @@ function viewLive(t, ctx) {
   const delay = t.delay || 0;
   let h = '';
   if (ctx.finished) h += podiumHTML(ctx);
+  if (!RO() && !ctx.finished) h += t.live ? `<div class="lcta on"><span class="lic">${ic('live')}</span><div class="f1"><b>Live-Modus aktiv</b><small>Schiris tragen auf ihren Handys ein – Zuschauer sehen alles in Echtzeit.</small></div><button class="btn btn-sm btn-primary" data-a="liveModal">${ic('share', 'ic-s')}Live &amp; Teilen</button></div>`
+    : `<div class="lcta"><span class="lic">${ic('whistle')}</span><div class="f1"><b>Live schalten</b><small>Jeder Schiri pfeift auf dem eigenen Handy: Uhr, Tore, Ergebnis – Zuschauer verfolgen alles live.</small></div><button class="btn btn-sm btn-primary" data-a="liveOn">${ic('live', 'ic-s')}Live schalten</button></div>`;
   h += `<div class="card prog" ${ctx.finished ? 'style="margin-top:16px"' : ''}><div>
       <div class="kicker">${next ? esc(phaseLabel(t, next)) : 'Turnier beendet'}</div>
       <h3 style="margin-top:6px">Spiel <em>${next ? Math.min(done + 1, total) : total}</em> von ${total}</h3>
@@ -1979,7 +2115,8 @@ function renderSheet() {
     <div class="sh-meta"><div class="m"><b>Spiel ${m.no}</b> · ${esc(fieldName(t, m.field))} · ${fmtTime(m.time)} · ${esc(tagOf(t, m, true))}</div>
       <div class="row" style="gap:8px">${m.done ? '<span class="pill grn">Beendet</span>' : live ? '<span class="pill live">Live</span>' : ''}<button class="ib" data-a="closeSheet" aria-label="Schließen" style="width:36px;height:36px">${ic('x')}</button></div></div>
     ${edit && !m.done ? `<div class="sh-clock"><span class="clock ${cs.cls}" data-clock="${m.id}">${ic('clock')}<span>${cs.txt}</span></span>
-       ${live ? `<button class="btn btn-sm btn-ghost" data-a="clockStop">${ic('stop', 'ic-s')}Uhr stoppen</button>` : `<button class="btn btn-sm btn-primary" data-a="clockGo">${ic('play', 'ic-s')}Anpfiff · ${m.dur} Min</button>`}</div>` : ''}
+       ${m.clockStart ? `<button class="btn btn-sm btn-ghost" data-a="clockPause">${ic('pause', 'ic-s')}Pause</button>` : live ? `<button class="btn btn-sm btn-primary" data-a="clockResume">${ic('play', 'ic-s')}Weiter</button><button class="btn btn-sm btn-ghost" data-a="clockStop" aria-label="Uhr zurücksetzen">${ic('reset', 'ic-s')}</button>` : `<button class="btn btn-sm btn-primary" data-a="clockGo">${ic('play', 'ic-s')}Anpfiff · ${m.dur} Min</button>`}</div>` : ''}
+    ${!m.done && Live.room && Live.heldByOther(m) ? `<div class="note warn" style="margin-top:10px">${ic('whistle')}<div>Wird gerade auf einem anderen Gerät gepfiffen (<b>${esc(Live.lockName(m))}</b>). ${S.view === 'ref' ? '' : 'Du kannst als Turnierleitung trotzdem eintragen.'}</div></div>` : ''}
     <div class="sh-teams">${team('h', s.h, s.hn, s.hc, d.hs)}<div class="sh-colon">:</div>${team('a', s.a, s.an, s.ac, d.as)}</div>
     ${edit && isKO && draw ? `<div class="pens"><h5>Unentschieden – Elfmeter-/Neunmeterschießen</h5><div class="row">
        <div class="pen"><button class="pmb" data-a="pen" data-s="h" data-d="-1">${ic('minus')}</button><b>${d.ph}</b><button class="pmb plus" data-a="pen" data-s="h" data-d="1">${ic('plus')}</button></div>
@@ -2010,20 +2147,23 @@ function horn() {
   if (navigator.vibrate) try { navigator.vibrate([250, 120, 250, 120, 500]); } catch (e) { }
 }
 let lastBeamerFull = 0;
+const HORNED = new Set();
 function tick() {
-  const now = Date.now(), t = cur();
+  const now = nowS(), t = cur();
   document.querySelectorAll('[data-clock]').forEach(el => {
     const m = t && t.matches.find(x => x.id === el.dataset.clock); if (!m) return;
     const cs = clockState(m, now); const sp = el.querySelector('span'); if (sp) sp.textContent = cs.txt;
-    el.classList.toggle('run', cs.cls === 'run'); el.classList.toggle('over', cs.cls === 'over');
+    el.classList.toggle('run', /run/.test(cs.cls)); el.classList.toggle('over', /over/.test(cs.cls)); el.classList.toggle('paused', /paused/.test(cs.cls));
   });
-  const d = new Date(now);
+  const d = new Date(Date.now());
   document.querySelectorAll('[data-now]').forEach(el => el.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`);
   if (t && !RO()) {
     t.matches.forEach(m => {
-      if (m.clockStart && !m.done && !m.horned && now - m.clockStart >= m.dur * 60000) {
-        m.horned = true; persist(); horn(); toast(`Abpfiff! Spiel ${m.no} – die Zeit ist um.`, 'clock');
-      }
+      if (!m.clockStart || m.done) return;
+      const key = m.id + ':' + m.clockStart; if (HORNED.has(key) || m.horned) return;
+      if ((m.elapsed || 0) * 1000 + now - m.clockStart < m.dur * 60000) return;
+      if (S.view === 'ref' ? !(S.refField === m.field || (Live.L[m.id] && Live.L[m.id].by === Live.uid)) : (Live.room && Live.heldByOther(m))) { HORNED.add(key); return; }
+      HORNED.add(key); m.horned = true; horn(); toast(`Abpfiff! Spiel ${m.no} – die Zeit ist um.`, 'clock');
     });
   }
   if (S.beamer && now - lastBeamerFull > 5000) renderBeamer();
@@ -2142,7 +2282,7 @@ const slug = s => (s || 'turnier').toLowerCase().replace(/[äöüß]/g, c => ({ 
 async function openShare() {
   const t = cur();
   modal(`<div class="modal-ic">${ic('share', 'ic-l')}</div><h3>Turnier teilen</h3><p>Zuschauer-Link mit dem aktuellen Stand – Spielplan, Ergebnisse und Tabellen, nur lesbar. Nach neuen Ergebnissen einfach neu teilen.</p><div id="shareBody" class="muted" style="margin-top:16px">Link wird erstellt …</div>`);
-  const code = await encodeShare(t);
+  const tc = Object.assign({}, t); delete tc.live; const code = await encodeShare(tc);
   S.shareUrl = location.href.split('#')[0] + '#view=' + code;
   const b = $('#shareBody'); if (!b) return;
   b.className = '';
@@ -2151,6 +2291,631 @@ async function openShare() {
     <div class="share-btns">${navigator.share ? `<button class="btn btn-ghost" data-a="nativeShare">${ic('send')}Teilen …</button>` : ''}<button class="btn btn-ghost" data-a="copyTxt" ${navigator.share ? '' : 'style="grid-column:1/-1"'}>${ic('msg')}Als Text kopieren</button></div>
     <div class="modal-act"><button class="btn btn-ghost" data-a="mClose">Fertig</button></div>`;
 }
+
+/* ============ LIVE: multi-device sync (organiser · referees · viewers) ============ */
+/* Firebase config – placeholders are replaced on deploy (only place in the app) */
+const FIREBASE_CONFIG = { apiKey: 'AIzaSyD_X3lsX4MFPCo-gjZrGQPovvfFvC_KdW4', authDomain: 'anpfiff-live.firebaseapp.com', databaseURL: 'https://anpfiff-live-default-rtdb.europe-west1.firebasedatabase.app', projectId: 'anpfiff-live', appId: '1:766175636110:web:14f802de8abaa3129937df' };
+const FB_SDK = 'https://www.gstatic.com/firebasejs/10.12.5/';
+const QS = new URLSearchParams(location.search);
+const MOCK = QS.get('mock') === '1';
+const REAL_NOW = Date.now.bind(Date);
+if (MOCK && QS.get('skew')) { const sk = +QS.get('skew') || 0; Date.now = () => REAL_NOW() + sk; } // test: simulate a wrong device clock
+let LOFF = 0; // server time offset (ms)
+function nowS() { return Date.now() + LOFF; }
+function rid(n) {
+  const a = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = [];
+  while (out.length < n) { const b = new Uint8Array(n * 2); crypto.getRandomValues(b); for (const x of b) if (x < 228 && out.length < n) out.push(a[x % 57]); }
+  return out.join('');
+}
+const devKey = k => k + (MOCK && QS.get('dev') ? '@' + QS.get('dev') : '');
+function getPath(o, p) { for (const k of p.split('/')) { if (o == null || typeof o !== 'object') return null; o = o[k]; } return o === undefined ? null : o; }
+function stripNull(v) {
+  if (v == null) return undefined;
+  if (typeof v !== 'object') return v;
+  const o = {}; Object.keys(v).forEach(k => { const x = stripNull(v[k]); if (x !== undefined) o[k] = x; });
+  return Object.keys(o).length ? o : undefined;
+}
+function setPath(o, p, v) {
+  const ks = p.split('/'), stack = []; let x = o;
+  for (let i = 0; i < ks.length - 1; i++) { if (x[ks[i]] == null || typeof x[ks[i]] !== 'object') x[ks[i]] = {}; stack.push([x, ks[i]]); x = x[ks[i]]; }
+  const last = ks[ks.length - 1], sv = stripNull(v);
+  if (sv === undefined) delete x[last]; else x[last] = sv;
+  for (let i = stack.length - 1; i >= 0; i--) { const [par, k] = stack[i]; if (par[k] && typeof par[k] === 'object' && !Object.keys(par[k]).length) delete par[k]; else break; }
+}
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Skript konnte nicht geladen werden')); document.head.appendChild(s); }); }
+
+/* ---- Backend 1: Firebase Realtime Database (lazy loaded) ---- */
+const FirebaseBackend = {
+  async connect() {
+    if (/^__/.test(FIREBASE_CONFIG.apiKey)) throw new Error('noconfig');
+    if (!window.firebase || !firebase.database) {
+      await loadScript(FB_SDK + 'firebase-app-compat.js');
+      await loadScript(FB_SDK + 'firebase-auth-compat.js');
+      await loadScript(FB_SDK + 'firebase-database-compat.js');
+    }
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    this.db = firebase.database();
+    // Eigene Anmeldung pro Tab: Turnierleitung und Schiri-Link im selben Browser überschreiben sich nicht gegenseitig
+    try { await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION); } catch (e) { }
+    const cred = await firebase.auth().signInAnonymously();
+    this.db.ref('.info/serverTimeOffset').on('value', s => { LOFF = s.val() || 0; });
+    return cred.user.uid;
+  },
+  onValue(path, cb, err) { const r = this.db.ref(path), h = r.on('value', s => cb(s.val()), e => err && err(e)); return () => r.off('value', h); },
+  set(path, v) { return this.db.ref(path).set(v === undefined ? null : v); },
+  update(path, obj) { return this.db.ref(path).update(obj); },
+  onDisconnectRemove(path) { return this.db.ref(path).onDisconnect().remove(); },
+  onConnected(cb) { this.db.ref('.info/connected').on('value', s => cb(!!s.val())); },
+  serverTimeOffset() { return LOFF; }
+};
+
+/* ---- Backend 2: Mock (shared store across tabs, emulates the security rules) – ?mock=1 ---- */
+const MockBackend = {
+  key: 'anpfiff:mockdb', online: true, queue: [], ls: [], disc: [], conn: [], snap: null,
+  async connect() {
+    let u = QS.get('dev') ? 'u-' + QS.get('dev') : sessionStorage.getItem('mock:uid');
+    if (!u) { u = 'u-' + rid(10); sessionStorage.setItem('mock:uid', u); }
+    this.uid = u;
+    addEventListener('storage', e => { if (e.key === this.key && this.online) this.fire(); });
+    try { this.bc = new BroadcastChannel('anpfiff-mock'); this.bc.onmessage = () => { if (this.online) this.fire(); }; } catch (e) { }
+    addEventListener('pagehide', () => this.dropDisc());
+    LOFF = REAL_NOW() - Date.now(); // the "server" runs on real time
+    window.__mock = this;
+    await new Promise(r => setTimeout(r, 30));
+    return u;
+  },
+  tree() { try { return JSON.parse(localStorage.getItem(this.key)) || {}; } catch (e) { return {}; } },
+  save(tr) { localStorage.setItem(this.key, JSON.stringify(tr)); if (this.bc) this.bc.postMessage(1); },
+  view() { if (this.online) return this.tree(); const tr = clone(this.snap || {}); this.queue.forEach(q => q.ops.forEach(([p, v]) => setPath(tr, p, v))); return tr; },
+  sec(tr, room) { return getPath(tr, 'secrets/' + room); },
+  isAdmin(tr, room) { const s = this.sec(tr, room), j = getPath(tr, `joins/${room}/${this.uid}`); return !!(s && s.admin && j === s.admin); },
+  isRef(tr, room) { const s = this.sec(tr, room), j = getPath(tr, `joins/${room}/${this.uid}`); return !!(s && s.ref && j === s.ref); },
+  canRead(path) { const p = path.split('/'); if (p[0] === 'secrets') return false; if (p[0] === 'joins') return p.length >= 3 && p[2] === this.uid; return true; },
+  canWrite(tr, path, v) {
+    const p = path.split('/'), room = p[1], num = x => x == null || (typeof x === 'number' && isFinite(x));
+    const str = (x, a, b) => typeof x === 'string' && x.length >= a && x.length <= b;
+    if (!room || !/^[A-Za-z0-9_-]{12,40}$/.test(room)) return false;
+    if (p[0] === 'secrets') {
+      const ex = this.sec(tr, room); if (ex && !this.isAdmin(tr, room)) return false;
+      if (p.length === 2) return v == null ? !!ex : (str(v.admin, 20, 64) && str(v.ref, 20, 64) && Object.keys(v).every(k => k === 'admin' || k === 'ref'));
+      if (p.length === 3 && (p[2] === 'ref' || p[2] === 'admin')) return !!ex && str(v, 20, 64);
+      return false;
+    }
+    if (p[0] === 'joins') { if (p.length !== 3 || p[2] !== this.uid) return false; if (v == null) return true; const s = this.sec(tr, room); return !!s && typeof v === 'string' && (v === s.admin || v === s.ref); }
+    if (p[0] !== 'rooms') return false;
+    const adm = this.isAdmin(tr, room), ref = this.isRef(tr, room);
+    if (p[2] === 't' && p.length === 3) return adm && (v == null || (str(v.name, 0, 100) && str(v.json, 2, 2000000) && num(v.v) && num(v.ts)));
+    if (p[2] === 'r' && p.length === 3) return adm;
+    if (p[2] === 'r' && p.length === 4) {
+      if (!(adm || ref)) return false; if (v == null) return true;
+      const sc = x => x == null || (Number.isInteger(x) && x >= 0 && x <= 99);
+      return sc(v.hs) && sc(v.as) && sc(v.ph) && sc(v.pa) && num(v.startedAt) && num(v.pausedAt) && num(v.elapsed) && num(v.ts) && (v.done == null || typeof v.done === 'boolean') && v.by === this.uid;
+    }
+    if (p[2] === 'live' && p.length === 4) return (adm || ref) && (v == null || (v.by === this.uid && num(v.ts) && str(v.name || '', 0, 60)));
+    if (p[2] === 'presence' && p.length === 4) return p[3] === this.uid && (v == null || (typeof v.role === 'string' && num(v.ts)));
+    return false;
+  },
+  denied() { const e = new Error('PERMISSION_DENIED: Permission denied'); e.code = 'PERMISSION_DENIED'; return e; },
+  write(ops) {
+    ops = ops.map(([p, v]) => [p, v === undefined ? null : clone(v)]);
+    if (!this.online) {
+      // check against the local view (optimistic, like the Firebase cache); final check on reconnect
+      return new Promise((res, rej) => { this.queue.push({ ops, res, rej }); this.fire(); });
+    }
+    const tr = this.tree();
+    for (const [p, v] of ops) if (!this.canWrite(tr, p, v)) return Promise.reject(this.denied());
+    ops.forEach(([p, v]) => setPath(tr, p, v)); this.save(tr); this.fire();
+    return Promise.resolve();
+  },
+  set(path, v) { return this.write([[path, v]]); },
+  update(path, obj) { return this.write(Object.keys(obj).map(k => [path + '/' + k, obj[k]])); },
+  onValue(path, cb, err) {
+    if (!this.canRead(path)) { setTimeout(() => err && err(this.denied())); return () => { }; }
+    const l = { path, cb, last: undefined }; this.ls.push(l); setTimeout(() => this.fire(), 0);
+    return () => { this.ls = this.ls.filter(x => x !== l); };
+  },
+  fire() {
+    clearTimeout(this.ft);
+    this.ft = setTimeout(() => {
+      const tr = this.view();
+      this.ls.slice().forEach(l => { const v = getPath(tr, l.path), s = JSON.stringify(v); if (s !== l.last) { l.last = s; try { l.cb(v == null ? null : clone(v)); } catch (e) { console.error(e); } } });
+    }, 0);
+  },
+  onDisconnectRemove(path) { if (!this.disc.includes(path)) this.disc.push(path); return Promise.resolve(); },
+  dropDisc() { if (!this.disc.length) return; const tr = this.tree(); this.disc.forEach(p => setPath(tr, p, null)); this.disc = []; this.save(tr); },
+  onConnected(cb) { this.conn.push(cb); setTimeout(() => cb(this.online), 0); },
+  serverTimeOffset() { return LOFF; },
+  setOnline(on) {
+    if (!on && this.online) { this.snap = this.tree(); this.dropDisc(); this.snap = this.tree(); this.online = false; this.conn.forEach(cb => cb(false)); this.fire(); }
+    else if (on && !this.online) {
+      this.online = true; const q = this.queue; this.queue = [];
+      q.forEach(item => { const tr = this.tree(); if (item.ops.every(([p, v]) => this.canWrite(tr, p, v))) { item.ops.forEach(([p, v]) => setPath(tr, p, v)); this.save(tr); item.res(); } else item.rej(this.denied()); });
+      this.conn.forEach(cb => cb(true)); this.fire();
+    }
+  }
+};
+
+/* ---- result <-> match mapping ---- */
+function toR(m) {
+  return {
+    hs: m.done ? m.hs : (m.ls ? m.ls[0] : null), as: m.done ? m.as : (m.ls ? m.ls[1] : null),
+    ph: m.done ? (m.ph == null ? null : m.ph) : null, pa: m.done ? (m.pa == null ? null : m.pa) : null,
+    done: !!m.done, startedAt: m.clockStart || null, pausedAt: m.pausedAt || null, elapsed: m.elapsed || 0,
+    rh: m.rh || null, ra: m.ra || null, doneAt: m.doneAt || null
+  };
+}
+function canonR(r) { r = r || {}; return JSON.stringify([r.hs == null ? null : r.hs, r.as == null ? null : r.as, r.ph == null ? null : r.ph, r.pa == null ? null : r.pa, !!r.done, r.startedAt || null, Math.round((r.elapsed || 0) * 10) / 10, r.pausedAt || null, r.rh || null, r.ra || null]); }
+const EMPTY_R = canonR({});
+function fromR(m, r) {
+  r = r || {};
+  m.done = !!r.done;
+  if (m.done) { m.hs = r.hs == null ? 0 : r.hs; m.as = r.as == null ? 0 : r.as; m.ph = r.ph == null ? null : r.ph; m.pa = r.pa == null ? null : r.pa; delete m.ls; m.doneAt = r.doneAt || m.doneAt || null; }
+  else { m.hs = m.as = m.ph = m.pa = null; if (r.hs != null || r.as != null) m.ls = [r.hs || 0, r.as || 0]; else delete m.ls; delete m.doneAt; }
+  m.clockStart = r.startedAt || null; m.pausedAt = r.pausedAt || null; m.elapsed = r.elapsed || 0;
+  if (r.rh) m.rh = r.rh; else delete m.rh;
+  if (r.ra) m.ra = r.ra; else delete m.ra;
+}
+const STRUCT_M = ['id', 'no', 'phase', 'g', 'round', 'home', 'away', 'field', 'time', 'dur', 'fw', 'over', 'kind', 'kr', 'rname', 'tag', 'place'];
+function structOf(t) {
+  return {
+    id: t.id, name: t.name, date: t.date || '', location: t.location || '', teams: t.teams, cfg: t.cfg, started: !!t.started, groups: t.groups, delay: t.delay || 0,
+    matches: t.matches.map(m => { const o = {}; STRUCT_M.forEach(k => { if (m[k] !== undefined) o[k] = m[k]; }); return o; })
+  };
+}
+/* shared clock actions (organiser sheet + referee) */
+function clockAct(m, v) {
+  const n = nowS();
+  if (v === 'go') { m.clockStart = n; m.elapsed = 0; m.pausedAt = null; m.horned = false; if (!m.ls) m.ls = [0, 0]; }
+  else if (v === 'pause' && m.clockStart) { m.elapsed = (m.elapsed || 0) + (n - m.clockStart) / 1000; m.clockStart = null; m.pausedAt = n; }
+  else if (v === 'resume' && !m.clockStart) { m.clockStart = n; m.pausedAt = null; }
+  else if (v === 'reset') { m.clockStart = null; m.pausedAt = null; m.elapsed = 0; m.horned = false; }
+}
+
+/* ---- the controller ---- */
+const Live = {
+  B: null, uid: null, role: null, room: null, secret: null, t: null, T: null, R: {}, L: {}, P: {}, lastR: {}, lastTjs: null,
+  conn: false, state: 'idle', unsubs: [], hb: null, epoch: 0, ready: false, tTimer: null, err: '',
+  configured() { return MOCK || !/^__/.test(FIREBASE_CONFIG.apiKey); },
+  async connect() {
+    if (!this.B) {
+      const B = MOCK ? MockBackend : FirebaseBackend;
+      this.uid = await B.connect(); this.B = B;
+      B.onConnected(c => this.onConn(c));
+    }
+    return this.uid;
+  },
+  adminT() { return S.db.list.find(x => x.live && x.live.room === this.room) || null; },
+  base() { const u = new URL(location.href); u.hash = ''; u.searchParams.delete('dev'); u.searchParams.delete('skew'); return u.toString(); },
+  links(t) { const b = this.base(); return { ref: b + '#ref=' + t.live.room + '.' + t.live.ref, view: b + '#live=' + t.live.room }; },
+  connErr(e) {
+    if (e && e.message === 'noconfig') return 'Der Live-Modus ist auf dieser Seite noch nicht eingerichtet (Firebase-Konfiguration fehlt).';
+    return 'Keine Verbindung zum Live-Server. Bitte Internetverbindung prüfen.';
+  },
+  /* organiser */
+  async goLive(t) {
+    if (!this.configured()) { toast('Live-Modus noch nicht eingerichtet (Firebase-Konfiguration fehlt)', 'alert'); return false; }
+    try {
+      await this.connect();
+      const lv = { room: rid(14), admin: rid(24), ref: rid(24), epoch: 1 };
+      await this.B.set(`secrets/${lv.room}`, { admin: lv.admin, ref: lv.ref });
+      await this.B.set(`joins/${lv.room}/${this.uid}`, lv.admin);
+      t.live = lv; persistLocal();
+      this.attach('admin', lv.room);
+      return true;
+    } catch (e) { console.warn(e); toast(this.connErr(e), 'alert'); return false; }
+  },
+  async resumeAdmin(t) {
+    try {
+      await this.connect();
+      this.B.set(`joins/${t.live.room}/${this.uid}`, t.live.admin).catch(() => toast('Live: Zugang verweigert', 'alert'));
+      this.attach('admin', t.live.room);
+    } catch (e) { console.warn(e); this.room = t.live.room; this.role = 'admin'; this.conn = false; updatePill(); }
+  },
+  async rotate(t) {
+    const nr = rid(24);
+    await this.B.set(`secrets/${t.live.room}/ref`, nr);
+    t.live.ref = nr; t.live.epoch = (t.live.epoch || 1) + 1; persistLocal();
+    this.pushT(true);
+  },
+  async end(t) {
+    const room = t.live.room;
+    try { await this.B.set(`rooms/${room}/t`, { name: t.name.slice(0, 100), v: (this.T && this.T.v || 0) + 1, ts: nowS(), epoch: t.live.epoch || 1, ended: true, json: '{}' }); await this.B.set(`secrets/${room}/ref`, rid(24)); } catch (e) { }
+    this.stop(); delete t.live; persistLocal();
+  },
+  /* referee */
+  async startRef(room, secret) {
+    this.stop(); this.role = 'ref'; this.room = room; this.secret = secret; this.state = 'connecting'; this.t = null; render();
+    let f = null; try { f = localStorage.getItem(devKey('anpfiff:ref:' + room)); } catch (e) { }
+    S.refField = f == null ? null : f === 'all' ? 'all' : +f; S.refTab = 'whistle'; S.refMatch = null; S.rpen = {};
+    if (!this.configured()) { this.state = 'error'; this.err = this.connErr(new Error('noconfig')); render(); return; }
+    try { await this.connect(); } catch (e) { this.state = 'error'; this.err = this.connErr(e); render(); return; }
+    this.B.set(`joins/${room}/${this.uid}`, secret).catch(() => { this.state = 'denied'; this.rerender(); });
+    this.attach('ref', room);
+  },
+  /* viewer */
+  async startView(room) {
+    this.stop(); this.role = 'view'; this.room = room; this.state = 'connecting'; S.viewer = null; render();
+    if (!this.configured()) { this.state = 'error'; this.err = this.connErr(new Error('noconfig')); render(); return; }
+    try { await this.connect(); } catch (e) { this.state = 'error'; this.err = this.connErr(e); render(); return; }
+    this.attach('view', room);
+  },
+  attach(role, room) {
+    this.role = role; this.room = room; this.ready = role !== 'admin'; this.lastR = {}; this.lastTjs = null; this.R = {}; this.L = {}; this.P = {}; this.gotR = false;
+    const p = `rooms/${room}`, B = this.B;
+    this.unsubs.push(B.onValue(p + '/t', v => this.onT(v), e => this.onErr(e)));
+    this.unsubs.push(B.onValue(p + '/r', v => this.onR(v), e => this.onErr(e)));
+    this.unsubs.push(B.onValue(p + '/live', v => { this.L = v || {}; this.changed(); }));
+    this.unsubs.push(B.onValue(p + '/presence', v => { this.P = v || {}; updatePill(); }));
+    clearInterval(this.hb); this.hb = setInterval(() => this.heartbeat(), 20000);
+    if (this.conn) this.onConn(true);
+    updatePill();
+  },
+  stop() {
+    this.unsubs.forEach(u => { try { u(); } catch (e) { } }); this.unsubs = []; clearInterval(this.hb); clearTimeout(this.tTimer);
+    if (this.B && this.room && this.conn) this.B.set(`rooms/${this.room}/presence/${this.uid}`, null).catch(() => { });
+    this.role = null; this.room = null; this.t = null; this.T = null; this.R = {}; this.L = {}; this.P = {}; this.lastR = {}; this.ready = false; this.state = 'idle';
+  },
+  onErr(e) { console.warn('live', e); },
+  onConn(c) {
+    this.conn = c;
+    if (c && this.room) {
+      const pp = `rooms/${this.room}/presence/${this.uid}`;
+      this.B.set(pp, { role: this.role, field: this.role === 'ref' && S.refField != null ? String(S.refField) : null, ts: nowS() }).catch(() => { });
+      this.B.onDisconnectRemove(pp);
+      if (this.role === 'ref' && this.secret) this.rejoin();
+      if (this.role === 'admin' || this.role === 'ref') this.push();
+    }
+    updatePill();
+  },
+  rejoin() { this.B.set(`joins/${this.room}/${this.uid}`, this.secret).catch(() => { this.state = 'denied'; this.rerender(); }); },
+  heartbeat() {
+    if (!this.room || !this.conn) return;
+    this.B.set(`rooms/${this.room}/presence/${this.uid}/ts`, nowS()).catch(() => { });
+    const t = this.role === 'admin' ? this.adminT() : this.t; if (!t) return;
+    Object.keys(this.L).forEach(id => {
+      const L = this.L[id]; if (!L || L.by !== this.uid) return; const m = t.matches.find(x => x.id === id);
+      if (!m || m.done) this.B.set(`rooms/${this.room}/live/${id}`, null).catch(() => { });
+      else this.B.set(`rooms/${this.room}/live/${id}`, { by: this.uid, name: L.name, ts: nowS() }).catch(() => { });
+    });
+  },
+  onT(v) {
+    this.T = v;
+    if (this.role === 'admin') { if (v && v.json && this.lastTjs == null) this.lastTjs = v.json; return; }
+    if (!v) { this.state = 'waiting'; this.t = null; if (this.role === 'view') S.viewer = null; this.rerender(); return; }
+    if (v.ended) { this.state = 'ended'; this.t = null; if (this.role === 'view') S.viewer = null; this.rerender(); return; }
+    if (this.role === 'ref') { if (this.epoch && v.epoch !== this.epoch) this.rejoin(); this.epoch = v.epoch; }
+    let st; try { st = JSON.parse(v.json); } catch (e) { return; }
+    const t = normalize(st); t.id = 'live-' + this.room; t.liveRoom = this.room;
+    this.applyR(t); this.t = t;
+    if (this.role === 'view') { S.viewer = t; S.viewerAt = nowS(); S.liveView = true; }
+    if (this.state !== 'denied') this.state = t.started ? 'ok' : 'waiting';
+    this.rerender();
+  },
+  applyR(t) { t.matches.forEach(m => { const r = this.R[m.id]; fromR(m, r); this.lastR[m.id] = canonR(r); }); },
+  onR(v) {
+    this.R = v || {};
+    if (this.role === 'admin') {
+      const t = this.adminT(); if (!t) return;
+      let ch = 0;
+      if (!this.ready) {
+        t.matches.forEach(m => { const r = this.R[m.id]; if (r) { fromR(m, r); this.lastR[m.id] = canonR(r); ch++; } });
+        this.ready = true; persistLocal(); this.push(); this.pushT(); this.rerender(); return;
+      }
+      t.matches.forEach(m => { const r = this.R[m.id], c = canonR(r); if (c !== (this.lastR[m.id] || EMPTY_R)) { fromR(m, r); this.lastR[m.id] = c; ch++; } });
+      if (ch) { persistLocal(); this.rerender(); }
+      return;
+    }
+    if (this.t) { this.applyR(this.t); if (this.role === 'view') S.viewerAt = nowS(); this.rerender(); }
+  },
+  /* local change -> remote */
+  push() {
+    if (!this.B || !this.room || !this.ready || this.role === 'view' || this.state === 'denied') return;
+    const t = this.role === 'admin' ? this.adminT() : this.t; if (!t) return;
+    if (this.role === 'admin') { clearTimeout(this.tTimer); this.tTimer = setTimeout(() => this.pushT(), 250); }
+    const ups = {}; let n = 0;
+    t.matches.forEach(m => {
+      const r = toR(m), c = canonR(r);
+      if (c !== (this.lastR[m.id] || EMPTY_R)) { ups[m.id] = c === EMPTY_R ? null : Object.assign(r, { by: this.uid, ts: nowS() }); this.lastR[m.id] = c; n++; }
+    });
+    if (this.role === 'admin') Object.keys(this.lastR).forEach(id => { if (!t.matches.some(m => m.id === id)) { ups[id] = null; delete this.lastR[id]; n++; } });
+    if (n) this.B.update(`rooms/${this.room}/r`, ups).catch(e => this.onDenied(e));
+  },
+  pushT(force) {
+    if (this.role !== 'admin' || !this.ready) return;
+    const t = this.adminT(); if (!t) return;
+    const js = JSON.stringify(structOf(t));
+    if (!force && js === this.lastTjs) return;
+    this.lastTjs = js;
+    this.B.set(`rooms/${this.room}/t`, { name: (t.name || '').slice(0, 100), v: (this.T && this.T.v || 0) + 1, epoch: t.live.epoch || 1, ts: nowS(), json: js }).catch(e => this.onDenied(e));
+  },
+  onDenied(e) {
+    console.warn('denied', e);
+    if (this.role === 'ref') { this.state = 'denied'; this.rerender(); }
+    else if (this.role === 'admin') toast('Live: Schreibzugriff verweigert', 'alert');
+  },
+  /* locks */
+  devName() { if (this.role === 'admin') return 'Turnierleitung'; const t = this.t; return t && S.refField != null && S.refField !== 'all' ? 'Schiri ' + fieldName(t, S.refField) : 'Schiri'; },
+  heldByOther(m) { const L = this.L[m.id]; return !!(this.room && L && L.by !== this.uid && !m.done && nowS() - (L.ts || 0) < 90000); },
+  lockName(m) { const L = this.L[m.id]; return L && L.name || 'anderes Gerät'; },
+  lock(m, force) {
+    if (!this.room || this.role === 'view' || m.done) return;
+    if (!force && this.heldByOther(m)) return;
+    const L = this.L[m.id]; if (!force && L && L.by === this.uid && nowS() - L.ts < 15000) return;
+    const v = { by: this.uid, name: this.devName(), ts: nowS() }; this.L[m.id] = v;
+    this.B.set(`rooms/${this.room}/live/${m.id}`, v).catch(e => this.onDenied(e));
+  },
+  unlock(m) { const L = this.L[m.id]; if (this.room && L && L.by === this.uid) { delete this.L[m.id]; this.B.set(`rooms/${this.room}/live/${m.id}`, null).catch(() => { }); } },
+  devices() { return Object.values(this.P || {}).filter(p => p && nowS() - (p.ts || 0) < 180000).length; },
+  changed() { this.rerender(); },
+  rerender() { softRender(); }
+};
+
+/* ---- render helpers ---- */
+function persistLocal() { if (S.viewer || S.view === 'ref') return; const t = cur(); if (t) t.updated = Date.now(); try { localStorage.setItem(LS, JSON.stringify(S.db)); } catch (e) { toast('Speichern fehlgeschlagen (Speicher voll?)', 'alert'); } }
+function softRender() {
+  const a = document.activeElement;
+  if (a && a !== document.body && a.closest && a.closest('#app') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { S.dirty = true; updatePill(); return; }
+  S.dirty = false; render(); if (S.sheet) renderSheet();
+  if ($('#liveBody')) renderLiveModalBody();
+}
+function pillHTML() {
+  if (!Live.room) return '';
+  const n = Live.devices();
+  if (!Live.conn) return `<button class="lpill off" id="lpill" ${Live.role === 'admin' ? 'data-a="liveModal"' : ''}><i></i><span>Offline<span class="lpx"> – wird nachgesendet</span></span></button>`;
+  return `<button class="lpill on" id="lpill" ${Live.role === 'admin' ? 'data-a="liveModal"' : ''}><i></i><span>Live · ${n}<span class="lpx"> ${n === 1 ? 'Gerät' : 'Geräte'}</span></span></button>`;
+}
+function updatePill() { document.querySelectorAll('#lpill').forEach(el => { el.outerHTML = pillHTML(); }); const lb = $('#liveStatus'); if (lb) lb.innerHTML = liveStatusText(); }
+function liveStatusText() { const n = Live.devices(); return Live.conn ? `<span class="ok">●</span> Live verbunden · ${n} ${n === 1 ? 'Gerät' : 'Geräte'} online` : `<span class="off">●</span> Offline – Änderungen werden nachgesendet`; }
+
+/* ---- QR code encoder (byte mode, ECC M, versions 1–40) ---- */
+const QR = (() => {
+  const ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28];
+  const BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49];
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const na = Math.floor(v / 7) + 2; r -= (25 * na - 10) * na - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = v => Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v];
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; };
+  const rsDiv = d => { const r = new Array(d).fill(0); r[d - 1] = 1; let root = 1; for (let i = 0; i < d; i++) { for (let j = 0; j < d; j++) { r[j] = mul(r[j], root); if (j + 1 < d) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; };
+  const rsRem = (data, div) => { const r = div.map(() => 0); for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; };
+  const alignPos = (v, size) => { if (v === 1) return []; const na = Math.floor(v / 7) + 2, step = v === 32 ? 26 : Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2, res = [6]; for (let p = size - 7; res.length < na; p -= step) res.splice(1, 0, p); return res; };
+  const MASKS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+  function encode(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let v = 1; for (; v <= 40; v++) { const cc = v < 10 ? 8 : 16; if (4 + cc + bytes.length * 8 <= dataCw(v) * 8) break; }
+    if (v > 40) throw new Error('Text zu lang für QR-Code');
+    const size = v * 4 + 17, cap = dataCw(v) * 8, bits = [];
+    const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+    put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+    for (let pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+    // blocks + interleave
+    const nb = BLK[v], el = ECC[v], raw = Math.floor(rawMods(v) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = rsDiv(el), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const dat = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += dat.length; const ec = rsRem(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(ec)); }
+    const cw = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - el || j >= nShort) cw.push(b[i]); });
+    // modules
+    const M = Array.from({ length: size }, () => new Array(size).fill(false)), F = Array.from({ length: size }, () => new Array(size).fill(false));
+    const setF = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+    for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(([cx, cy]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) { const d = Math.max(Math.abs(dx), Math.abs(dy)); setF(x, y, d !== 2 && d !== 4); } } });
+    const ap = alignPos(v, size), na = ap.length;
+    for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(ap[i] + dx, ap[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+    const drawFormat = mask => {
+      const d = (0 << 3) | mask; let rem = d; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const b = ((d << 10) | rem) ^ 0x5412, g = i => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) setF(8, i, g(i));
+      setF(8, 7, g(6)); setF(8, 8, g(7)); setF(7, 8, g(8));
+      for (let i = 9; i < 15; i++) setF(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, g(i));
+      for (let i = 8; i < 15; i++) setF(8, size - 15 + i, g(i));
+      setF(8, size - 8, true);
+    };
+    drawFormat(0);
+    if (v >= 7) { let rem = v; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25); const b = (v << 12) | rem; for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i / 3); setF(a, c, bit); setF(c, a, bit); } }
+    let i = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!F[y][x] && i < cw.length * 8) { M[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+      }
+    }
+    const apply = k => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && MASKS[k](x, y)) M[y][x] = !M[y][x]; };
+    const penalty = () => {
+      let p = 0, dark = 0;
+      const line = get => { let run = 1, prev = get(0); for (let k = 1; k < size; k++) { const c = get(k); if (c === prev) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else { run = 1; prev = c; } } };
+      const pat = get => { for (let k = 0; k + 11 <= size; k++) { const s = []; for (let q = 0; q < 11; q++) s.push(get(k + q) ? 1 : 0); const st = s.join(''); if (st === '10111010000' || st === '00001011101') p += 40; } };
+      for (let y = 0; y < size; y++) { line(x => M[y][x]); pat(x => M[y][x]); }
+      for (let x = 0; x < size; x++) { line(y => M[y][x]); pat(y => M[y][x]); }
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) { const c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) p += 3; }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (M[y][x]) dark++;
+      p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+      return p;
+    };
+    let best = 0, bp = Infinity;
+    for (let k = 0; k < 8; k++) { apply(k); drawFormat(k); const p = penalty(); if (p < bp) { bp = p; best = k; } apply(k); }
+    apply(best); drawFormat(best);
+    return M;
+  }
+  function svg(text, cls = '') {
+    const M = encode(text), n = M.length, q = 4, S2 = n + q * 2; let d = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (M[y][x]) d += `M${x + q} ${y + q}h1v1h-1z`;
+    return `<svg class="qr ${cls}" viewBox="0 0 ${S2} ${S2}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="${S2}" height="${S2}" fill="#fff"/><path d="${d}" fill="#0b1300"/></svg>`;
+  }
+  return { encode, svg };
+})();
+
+/* ---- organiser: Live & Teilen modal ---- */
+function openLiveModal() {
+  modal(`<div id="liveBody"></div>`);
+  $('#modalRoot .modal').classList.add('wide');
+  renderLiveModalBody();
+}
+function renderLiveModalBody() {
+  const b = $('#liveBody'), t = cur(); if (!b || !t || !t.live) return;
+  const L = Live.links(t), share = !!navigator.share;
+  const card = (k, icon, title, desc, url, extra) => `<div class="lcard">
+      <div class="lcard-h"><span class="lic ${k}">${ic(icon)}</span><div><b>${title}</b><small>${desc}</small></div></div>
+      <div class="qrbox">${QR.svg(url)}</div>
+      <div class="share-link"><input class="inp" readonly value="${esc(url)}" onfocus="this.select()" aria-label="${title}"></div>
+      <div class="lbtns"><button class="btn btn-primary" data-a="liveCopy" data-u="${k}">${ic('copy')}Kopieren</button>${share ? `<button class="btn btn-ghost" data-a="liveShare" data-u="${k}">${ic('send')}Teilen</button>` : ''}</div>${extra || ''}</div>`;
+  b.innerHTML = `<div class="lm-h"><div class="modal-ic">${ic('live', 'ic-l')}</div><div><h3>Live &amp; Teilen</h3><p id="liveStatus">${liveStatusText()}</p></div><button class="ib" data-a="mClose" aria-label="Schließen">${ic('x')}</button></div>
+    <div class="lm-grid">
+      ${card('ref', 'whistle', 'Schiri-Link', 'Ein Link für alle Schiris – jeder wählt sein Feld, startet die Uhr und trägt live ein.', L.ref, `<button class="btn btn-sm btn-ghost lrot" data-a="liveRotate">${ic('reset', 'ic-s')}Schiri-Link erneuern</button>`)}
+      ${card('view', 'eye', 'Zuschauer-Link', 'Eltern & Fans sehen Spielplan, Ergebnisse und Tabellen in Echtzeit – ohne App.', L.view)}
+    </div>
+    <div class="modal-act lm-act"><button class="btn btn-danger" data-a="liveEnd">${ic('stop', 'ic-s')}Live beenden</button><span style="flex:1"></span><button class="btn btn-ghost" data-a="mClose">Fertig</button></div>`;
+}
+
+/* ---- referee app ---- */
+function refHeader(t) {
+  const f = t ? S.refField : null, sub = f == null ? 'Schiri-Modus' : f === 'all' ? 'Schiri · Alle Felder' : 'Schiri · ' + fieldName(t, f);
+  return `<header class="top rtop"><div class="wrap top-in"><span class="brand">${MARK}</span>
+    <div class="top-title"><b>${esc(t ? t.name : 'Anpfiff')}</b><span>${esc(sub)}</span></div>
+    <div class="top-act">${pillHTML()}</div></div></header>`;
+}
+function refState(icon, title, text, cls = '') {
+  return `<div class="rstate ${cls}"><div class="rstate-ic">${ic(icon, 'ic-l')}</div><h2>${title}</h2><p>${text}</p></div>`;
+}
+function viewRef() {
+  const L = Live, t = L.t;
+  if (L.state === 'denied') return refHeader(null) + `<main class="wrap main">${refState('alert', 'Link ungültig', 'Dieser Schiri-Link ist nicht mehr gültig – bitte neuen Link bei der Turnierleitung anfragen.', 'bad')}</main>`;
+  if (L.state === 'error') return refHeader(null) + `<main class="wrap main">${refState('alert', 'Keine Verbindung', esc(L.err), 'bad')}</main>`;
+  if (L.state === 'ended') return refHeader(null) + `<main class="wrap main">${refState('flag', 'Live beendet', 'Die Turnierleitung hat den Live-Modus beendet. Danke fürs Pfeifen!')}</main>`;
+  if (L.state === 'connecting' || (!t && L.state !== 'waiting')) return refHeader(null) + `<main class="wrap main">${refState('live', 'Verbinde …', 'Turnierdaten werden geladen.', 'pulse')}</main>`;
+  if (L.state === 'waiting' || !t) return refHeader(t) + `<main class="wrap main">${refState('clock', 'Gleich geht’s los', 'Die Turnierleitung plant gerade den Spielplan. Diese Seite aktualisiert sich automatisch.', 'pulse')}</main>`;
+  const ctx = makeCtx(t), F = t.cfg.fields, used = [];
+  for (let f = 0; f < F; f++) if (t.matches.some(m => m.field === f)) used.push(f);
+  if (S.refField != null && S.refField !== 'all' && !used.includes(S.refField)) S.refField = null;
+  if (S.refField == null) return refHeader(t) + `<main class="wrap main rmain">${refPicker(t, ctx, used)}</main>`;
+  const tabs = [['whistle', 'Pfeifen', 'whistle'], ['plan', 'Spielplan', 'calendar']];
+  if (t.groups.length) tabs.push(['table', t.groups.length > 1 ? 'Tabellen' : 'Tabelle', 'table']);
+  if (ctx.hasKO) tabs.push(['ko', 'Finalrunde', 'trophy']);
+  if (!tabs.some(x => x[0] === S.refTab)) S.refTab = 'whistle';
+  const tabsH = tabs.map(([k, l, i]) => `<button class="tab ${S.refTab === k ? 'on' : ''}" data-a="rtab" data-v="${k}">${ic(i)}<span>${l}</span></button>`).join('');
+  const sw = `<div class="rsw">${used.map(f => `<button class="chip ${S.refField === f ? 'on' : ''}" data-a="rfield" data-v="${f}">${esc(fieldName(t, f))}</button>`).join('')}<button class="chip ${S.refField === 'all' ? 'on' : ''}" data-a="rfield" data-v="all">Alle</button></div>`;
+  let body;
+  if (S.refTab === 'plan') body = viewPlan(t, ctx);
+  else if (S.refTab === 'table') body = viewTables(t, ctx);
+  else if (S.refTab === 'ko') body = viewKO(t, ctx);
+  else body = sw + refWhistle(t, ctx, used);
+  return refHeader(t).replace('</header>', `<nav class="tabs tabs-top">${tabsH}</nav></header>`) + `<main class="wrap main rmain">${body}</main><nav class="tabs tabs-bot">${tabsH}</nav>`;
+}
+function refPicker(t, ctx, used) {
+  return `<div class="rpick"><span class="eyebrow"><i></i>Schiri-Modus</span><h1>Welches Feld<br><em>pfeifst du?</em></h1><p>${esc(t.name)} · Wähle dein Feld – du kannst es später jederzeit oben wechseln.</p>
+    <div class="rfields">${used.map(f => {
+    const ms = t.matches.filter(m => m.field === f).sort((a, b) => a.no - b.no), c0 = ms.find(m => !m.done), s = c0 && sides(ctx, c0);
+    return `<button class="rfbtn" data-a="rfield" data-v="${f}"><span class="rfn">${f + 1}</span><span class="rft"><b>${esc(fieldName(t, f))}</b><small>${c0 ? `${isLive(c0) ? 'Läuft' : 'Als Nächstes'} ${fmtTime(c0.time)}: ${esc(s.hn)} – ${esc(s.an)}` : 'Alle Spiele beendet'}</small><em>${ms.filter(m => m.done).length}/${ms.length} Spiele gespielt</em></span>${ic('chevR')}</button>`;
+  }).join('')}</div>
+    <button class="btn btn-ghost btn-block" data-a="rfield" data-v="all">${ic('pitch')}Alle Felder anzeigen</button></div>`;
+}
+function refCurrent(t, f) {
+  const ms = t.matches.filter(m => m.field === f).sort((a, b) => a.no - b.no);
+  if (S.refMatch) { const m = ms.find(x => x.id === S.refMatch && !x.done); if (m) return m; S.refMatch = null; }
+  return ms.find(m => !m.done && isLive(m)) || ms.find(m => !m.done) || null;
+}
+function refWhistle(t, ctx, used) {
+  if (ctx.finished) return podiumHTML(ctx);
+  if (S.refField === 'all') {
+    return `<div class="rall">${used.map(f => { const m = refCurrent(t, f); return `<div class="card fcard"><div class="fcard-h">${ic('pitch')}<h4>${esc(fieldName(t, f))}</h4><span style="flex:1"></span><button class="btn btn-sm btn-primary" data-a="rfield" data-v="${f}">Pfeifen${ic('chevR', 'ic-s')}</button></div>${m ? boardHTML(ctx, m).replace('data-a="openM"', `data-a="rfield" data-v="${f}"`) : `<div class="empty">${ic('check')}<b>Feld frei</b>Alle Spiele beendet.</div>`}</div>`; }).join('')}</div>`;
+  }
+  const f = S.refField, m = refCurrent(t, f), ms = t.matches.filter(x => x.field === f).sort((a, b) => a.no - b.no);
+  let h = m ? refMatchHTML(t, ctx, m) : `<div class="card">${refState('check', 'Feld fertig', 'Alle Spiele auf diesem Feld sind beendet.')}</div>`;
+  const next = ms.filter(x => !x.done && (!m || x.id !== m.id)).slice(0, 4);
+  if (next.length) h += `<h2 class="sec-t">Danach <small>antippen zum Vorziehen</small></h2><div class="card rnext">${next.map(x => { const s = sides(ctx, x); return `<div class="nrow" data-a="rpick" data-id="${x.id}"><span class="t">${fmtTime(x.time)}</span><span class="vs">${esc(s.hn)}<i>–</i>${esc(s.an)}</span>${tagPill(t, x)}</div>`; }).join('')}</div>`;
+  const done = ms.filter(x => x.done).sort((a, b) => b.no - a.no);
+  if (done.length) h += `<h2 class="sec-t">Ergebnisse <small>antippen zum Korrigieren</small></h2><div class="slot-r">${done.map(x => mrowHTML(ctx, x)).join('')}</div>`;
+  return h;
+}
+function refMatchHTML(t, ctx, m) {
+  const s = sides(ctx, m), ready = !!(s.h && s.a), other = Live.heldByOther(m), dis = !ready || other;
+  const cs = clockState(m), running = !!m.clockStart, paused = !running && (m.elapsed || 0) > 0;
+  const a = m.ls ? m.ls[0] : 0, b = m.ls ? m.ls[1] : 0, isKO = m.phase === 'ko';
+  const pen = S.rpen[m.id] || [0, 0];
+  const team = (side, name, color, val, id) => `<div class="rteam"><i class="tag-c" style="background:${color || 'var(--line2)'}"></i><div class="rnm ${id ? '' : 'ph'} ${name.length > 13 ? 'long' : ''}"><span>${esc(name)}</span></div>
+    <div class="rdig">${ready ? val : '–'}</div>
+    <div class="rpm"><button class="rbtn" data-a="rsc" data-id="${m.id}" data-s="${side}" data-d="-1" ${dis || val <= 0 ? 'disabled' : ''} aria-label="Tor abziehen">${ic('minus')}</button><button class="rbtn plus" data-a="rsc" data-id="${m.id}" data-s="${side}" data-d="1" ${dis ? 'disabled' : ''} aria-label="Tor für ${esc(name)}">${ic('plus')}</button></div></div>`;
+  const clockBtns = running ? `<button class="btn rcb pause" data-a="rclk" data-v="pause" data-id="${m.id}" ${dis ? 'disabled' : ''}>${ic('pause')}Pause</button>`
+    : paused ? `<button class="btn rcb go" data-a="rclk" data-v="resume" data-id="${m.id}" ${dis ? 'disabled' : ''}>${ic('play')}Weiter</button><button class="btn rcb sm" data-a="rclk" data-v="reset" data-id="${m.id}" ${dis ? 'disabled' : ''} aria-label="Uhr zurücksetzen">${ic('reset')}</button>`
+      : `<button class="btn rcb go" data-a="rclk" data-v="go" data-id="${m.id}" ${dis ? 'disabled' : ''}>${ic('play')}Anpfiff · ${m.dur} Min</button>`;
+  return `<section class="rm ${running ? 'running' : ''}">
+    <div class="rm-meta"><span><b>Spiel ${m.no}</b> · ${fmtTime(m.time)} · ${esc(tagOf(t, m, true))}</span>${running ? '<span class="pill live">Live</span>' : paused ? '<span class="pill">Pause</span>' : ''}</div>
+    ${other ? `<div class="rlock">${ic('alert')}<div><b>Wird gerade auf einem anderen Gerät gepfiffen</b><small>${esc(Live.lockName(m))} hat dieses Spiel geöffnet.</small></div><button class="btn btn-sm btn-ghost" data-a="rtake" data-id="${m.id}">Trotzdem übernehmen</button></div>` : ''}
+    ${!ready ? `<div class="note" style="margin:10px 0">${ic('info')}<div>Die Teams stehen noch nicht fest: <b>${esc(s.hn)}</b> gegen <b>${esc(s.an)}</b>.</div></div>` : ''}
+    <div class="rclock ${cs.cls}"><span class="rcl">${running ? 'Spielzeit läuft' : paused ? 'Pausiert' : 'Bereit'}</span><b data-clock="${m.id}"><span>${cs.txt}</span></b></div>
+    <div class="rcbs">${clockBtns}</div>
+    <div class="rteams">${team('h', s.hn, s.hc, a, s.h)}<div class="rcolon">:</div>${team('a', s.an, s.ac, b, s.a)}</div>
+    ${isKO && ready && a === b ? `<div class="pens"><h5>Unentschieden – Elfmeter-/Neunmeterschießen</h5><div class="row">
+       <div class="pen"><button class="pmb" data-a="rpen" data-id="${m.id}" data-s="0" data-d="-1" ${dis ? 'disabled' : ''}>${ic('minus')}</button><b>${pen[0]}</b><button class="pmb plus" data-a="rpen" data-id="${m.id}" data-s="0" data-d="1" ${dis ? 'disabled' : ''}>${ic('plus')}</button></div>
+       <span class="muted" style="font:800 26px var(--fc)">:</span>
+       <div class="pen"><button class="pmb" data-a="rpen" data-id="${m.id}" data-s="1" data-d="-1" ${dis ? 'disabled' : ''}>${ic('minus')}</button><b>${pen[1]}</b><button class="pmb plus" data-a="rpen" data-id="${m.id}" data-s="1" data-d="1" ${dis ? 'disabled' : ''}>${ic('plus')}</button></div></div></div>` : ''}
+    <button class="btn btn-primary btn-block rend" data-a="rend" data-id="${m.id}" ${dis ? 'disabled' : ''}>${ic('check')}Spiel beenden · ${a}:${b}</button>
+  </section>`;
+}
+function liveStateView() {
+  const L = Live;
+  const box = (i, tt, tx, c) => hdr(null) + `<main class="wrap main">${refState(i, tt, tx, c)}</main>`;
+  if (L.state === 'error') return box('alert', 'Keine Verbindung', esc(L.err), 'bad');
+  if (L.state === 'ended') return box('flag', 'Live beendet', 'Die Live-Übertragung dieses Turniers ist beendet.');
+  if (L.state === 'waiting') return box('clock', 'Gleich geht’s los', 'Der Spielplan wird gerade erstellt. Diese Seite aktualisiert sich automatisch.', 'pulse');
+  return box('live', 'Verbinde …', 'Live-Daten werden geladen.', 'pulse');
+}
+function wakeLock() { try { if (navigator.wakeLock && !S.wl) navigator.wakeLock.request('screen').then(w => { S.wl = w; w.addEventListener('release', () => { S.wl = null; }); }).catch(() => { }); } catch (e) { } }
+
+/* ---- live actions (merged into A) ---- */
+const LA = {
+  async liveOn() {
+    S.menu = false; const t = cur(); if (!t || RO()) return;
+    if (t.live) { openLiveModal(); return; }
+    if (await Live.goLive(t)) { render(); openLiveModal(); toast('Live! Teile jetzt die Links.', 'live'); }
+  },
+  liveModal() { S.menu = false; const t = cur(); if (t && t.live) openLiveModal(); },
+  async liveCopy(el) { const t = cur(), u = Live.links(t)[el.dataset.u]; if (await copyText(u)) toast(el.dataset.u === 'ref' ? 'Schiri-Link kopiert' : 'Zuschauer-Link kopiert', 'link'); },
+  async liveShare(el) { const t = cur(), k = el.dataset.u; try { await navigator.share({ title: t.name, text: k === 'ref' ? `${t.name} – Schiri-Link (Feld wählen, Uhr & Ergebnisse)` : `${t.name} – live verfolgen`, url: Live.links(t)[k] }); } catch (e) { } },
+  async liveRotate() {
+    const t = cur();
+    const ok = await confirmBox({ title: 'Schiri-Link erneuern?', text: 'Der alte Schiri-Link funktioniert danach sofort nicht mehr. Alle Schiris brauchen den neuen Link.', ok: 'Erneuern', icon: 'reset' });
+    if (!ok) { openLiveModal(); return; }
+    try { await Live.rotate(t); toast('Neuer Schiri-Link erstellt', 'reset'); } catch (e) { toast('Erneuern fehlgeschlagen', 'alert'); }
+    openLiveModal();
+  },
+  async liveEnd() {
+    const t = cur();
+    const ok = await confirmBox({ title: 'Live beenden?', text: 'Schiris und Zuschauer werden getrennt. Dein Turnier bleibt auf diesem Gerät vollständig erhalten.', ok: 'Live beenden', danger: true, icon: 'stop' });
+    if (!ok) { openLiveModal(); return; }
+    await Live.end(t); render(); toast('Live beendet', 'stop');
+  },
+  rfield(el) {
+    const v = el.dataset.v; S.refField = v === 'all' ? 'all' : +v; S.refMatch = null; S.refTab = 'whistle';
+    try { localStorage.setItem(devKey('anpfiff:ref:' + Live.room), String(S.refField)); } catch (e) { }
+    if (Live.conn) Live.B.set(`rooms/${Live.room}/presence/${Live.uid}`, { role: 'ref', field: String(S.refField), ts: nowS() }).catch(() => { });
+    wakeLock(); render(); scrollTo(0, 0);
+  },
+  rtab(el) { S.refTab = el.dataset.v; render(); scrollTo(0, 0); },
+  rpick(el) { S.refMatch = el.dataset.id; render(); scrollTo({ top: 0, behavior: 'smooth' }); },
+  rsc(el) {
+    const t = cur(), m = t.matches.find(x => x.id === el.dataset.id); if (!m || m.done || Live.heldByOther(m)) return;
+    const ls = m.ls ? m.ls.slice() : [0, 0], k = el.dataset.s === 'h' ? 0 : 1; ls[k] = clamp(ls[k] + (+el.dataset.d), 0, 99); m.ls = ls;
+    if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) { }
+    Live.lock(m); persist(); render();
+  },
+  rclk(el) {
+    const t = cur(), m = t.matches.find(x => x.id === el.dataset.id); if (!m || m.done || Live.heldByOther(m)) return;
+    audio(); wakeLock(); clockAct(m, el.dataset.v); S.refMatch = m.id; Live.lock(m, true); persist(); render();
+  },
+  rpen(el) { const id = el.dataset.id, p = (S.rpen[id] || [0, 0]).slice(), k = +el.dataset.s; p[k] = clamp(p[k] + (+el.dataset.d), 0, 99); S.rpen[id] = p; render(); },
+  rtake(el) { const t = cur(), m = t.matches.find(x => x.id === el.dataset.id); if (!m) return; Live.lock(m, true); render(); toast('Spiel übernommen', 'whistle'); },
+  rend(el) {
+    const t = cur(), ctx = makeCtx(t), m = ctx.byId[el.dataset.id]; if (!m || m.done || Live.heldByOther(m)) return;
+    const s = sides(ctx, m); if (!s.h || !s.a) return;
+    const a = m.ls ? m.ls[0] : 0, b = m.ls ? m.ls[1] : 0, isKO = m.phase === 'ko', pen = S.rpen[m.id] || [0, 0];
+    if (isKO && a === b && pen[0] === pen[1]) { toast('Unentschieden – bitte Elfmeterschießen eintragen.', 'alert'); return; }
+    m.hs = a; m.as = b; m.ph = isKO && a === b ? pen[0] : null; m.pa = isKO && a === b ? pen[1] : null;
+    m.done = true; m.doneAt = nowS(); m.clockStart = null; m.pausedAt = null; m.elapsed = 0; delete m.ls;
+    if (isKO) { m.rh = s.h; m.ra = s.a; }
+    revalidate(t); Live.unlock(m); S.refMatch = null; delete S.rpen[m.id]; persist(); render(); scrollTo({ top: 0, behavior: 'smooth' });
+    toast(`Spiel ${m.no}: ${a}:${b} gespeichert`, 'check');
+  }
+};
 
 /* ============ Actions ============ */
 function addTeams(names) {
@@ -2172,11 +2937,11 @@ function setCfg(t, k, v) {
   if (NUMK.includes(k)) c[k] = effT(t).cfg[k];
 }
 const A = {
-  home() { if (S.viewer) { S.viewer = null; history.replaceState(null, '', location.pathname + location.search); } S.view = 'home'; S.menu = false; S.anim = true; closeSheet(); render(); scrollTo(0, 0); },
+  home() { if (S.view === 'ref') return; if (Live.role === 'view') { Live.stop(); S.liveView = false; } if (S.viewer) { S.viewer = null; history.replaceState(null, '', location.pathname + location.search); } S.view = 'home'; S.menu = false; S.anim = true; closeSheet(); render(); scrollTo(0, 0); },
   theme() { const l = document.documentElement.dataset.theme !== 'light'; setTheme(l ? 'light' : 'dark'); render(); },
   new() { const t = newTournament(); S.db.list.push(t); S.db.current = t.id; persist(); S.view = 'setup'; S.step = 0; S.anim = true; render(); scrollTo(0, 0); setTimeout(() => { const i = $('#addTeam'); if (i && innerWidth > 760) i.focus(); }, 50); },
   import() { $('#fileIn').value = ''; $('#fileIn').click(); },
-  open(el) { const t = S.db.list.find(x => x.id === el.dataset.tid); if (!t) return; S.db.current = t.id; persist(); S.view = t.started ? 'run' : 'setup'; S.step = 0; S.tab = 'live'; S.filter = 'all'; S.fteam = ''; S.anim = true; render(); scrollTo(0, 0); },
+  open(el) { const t = S.db.list.find(x => x.id === el.dataset.tid); if (!t) return; S.db.current = t.id; resumeLiveFor(t); persist(); S.view = t.started ? 'run' : 'setup'; S.step = 0; S.tab = 'live'; S.filter = 'all'; S.fteam = ''; S.anim = true; render(); scrollTo(0, 0); },
   step(el) { S.step = clamp(+el.dataset.v, 0, 3); S.anim = true; render(); scrollTo(0, 0); },
   addTeam() {
     const i = $('#addTeam'); if (!i) return; const v = i.value.trim();
@@ -2228,7 +2993,7 @@ const A = {
   tab(el) { S.tab = el.dataset.v; S.anim = true; render(); scrollTo({ top: 0 }); },
   filter(el) { S.filter = el.dataset.v; render(); },
   menu() { S.menu = !S.menu; render(); },
-  openM(el) { if (window.getSelection && String(getSelection()).length) return; openSheet(el.dataset.id); },
+  openM(el) { if (S.view === 'ref' && S.refTab !== 'whistle') return; if (window.getSelection && String(getSelection()).length) return; openSheet(el.dataset.id); },
   closeSheet() { closeSheet(); },
   sc(el) {
     const d = S.sheet; if (!d) return; const k = el.dataset.s === 'h' ? 'hs' : 'as'; d[k] = clamp(d[k] + (+el.dataset.d), 0, 99);
@@ -2237,16 +3002,19 @@ const A = {
     renderSheet();
   },
   pen(el) { const d = S.sheet; const k = el.dataset.s === 'h' ? 'ph' : 'pa'; d[k] = clamp(d[k] + (+el.dataset.d), 0, 99); renderSheet(); },
-  clockGo() { const t = cur(), m = t.matches.find(x => x.id === S.sheet.id); audio(); m.clockStart = Date.now(); m.horned = false; m.ls = [S.sheet.hs, S.sheet.as]; persist(); render(); renderSheet(); toast(`Anpfiff Spiel ${m.no}`, 'play'); },
-  clockStop() { const t = cur(), m = t.matches.find(x => x.id === S.sheet.id); m.clockStart = null; m.horned = false; persist(); render(); renderSheet(); },
+  clockGo() { const t = cur(), m = t.matches.find(x => x.id === S.sheet.id); audio(); clockAct(m, 'go'); m.ls = [S.sheet.hs, S.sheet.as]; Live.lock(m); persist(); render(); renderSheet(); toast(`Anpfiff Spiel ${m.no}`, 'play'); },
+  clockPause() { const t = cur(), m = t.matches.find(x => x.id === S.sheet.id); clockAct(m, 'pause'); persist(); render(); renderSheet(); },
+  clockResume() { const t = cur(), m = t.matches.find(x => x.id === S.sheet.id); clockAct(m, 'resume'); Live.lock(m); persist(); render(); renderSheet(); },
+  clockStop() { const t = cur(), m = t.matches.find(x => x.id === S.sheet.id); clockAct(m, 'reset'); persist(); render(); renderSheet(); },
   saveRes() {
     const t = cur(), d = S.sheet, ctx = makeCtx(t), m = ctx.byId[d.id], s = sides(ctx, m);
     if (!s.h || !s.a) return;
     const isKO = m.phase === 'ko';
     if (isKO && d.hs === d.as && d.ph === d.pa) { toast('Unentschieden – bitte Elfmeterschießen eintragen.', 'alert'); return; }
     m.hs = d.hs; m.as = d.as; m.ph = isKO && d.hs === d.as ? d.ph : null; m.pa = isKO && d.hs === d.as ? d.pa : null;
-    m.done = true; m.doneAt = Date.now(); m.clockStart = null; m.horned = false; delete m.ls;
+    m.done = true; m.doneAt = nowS(); m.clockStart = null; m.pausedAt = null; m.elapsed = 0; m.horned = false; delete m.ls;
     if (isKO) { m.rh = s.h; m.ra = s.a; }
+    if (Live.room) Live.unlock(m);
     const n = revalidate(t); persist(); closeSheet(); render();
     toast(n ? `Gespeichert · ${n} Folgespiel${n > 1 ? 'e' : ''} zurückgesetzt` : `Spiel ${m.no}: ${m.hs}:${m.as} gespeichert`, n ? 'alert' : 'check');
   },
@@ -2267,7 +3035,7 @@ const A = {
   mClose() { closeModal(); },
   mYes() { const r = S.modalRes; S.modalRes = null; $('#modalRoot').innerHTML = ''; if (r) r(true); },
   print() { S.menu = false; render(); doPrint(); },
-  export() { const t = cur(); S.menu = false; render(); download(slug(t.name) + '.json', JSON.stringify({ app: 'anpfiff', v: 1, tournament: t }, null, 1)); toast('Export gespeichert', 'download'); },
+  export() { const t = cur(); S.menu = false; render(); const tx = Object.assign({}, t); delete tx.live; download(slug(t.name) + '.json', JSON.stringify({ app: 'anpfiff', v: 1, tournament: tx }, null, 1)); toast('Export gespeichert', 'download'); },
   dup() {
     const t = cur(); S.menu = false;
     const c = normalize({ id: uid(), name: t.name + ' (Kopie)', date: t.date, location: t.location, teams: clone(t.teams), cfg: clone(t.cfg), started: false, groups: [], matches: [], created: Date.now() });
@@ -2281,14 +3049,23 @@ const A = {
   async del() {
     S.menu = false; render(); const t = cur();
     const ok = await confirmBox({ title: 'Turnier löschen?', text: `„${t.name}“ wird mit allen Ergebnissen dauerhaft gelöscht.`, ok: 'Löschen', danger: true, icon: 'trash' });
-    if (!ok) return; S.db.list = S.db.list.filter(x => x.id !== t.id); S.db.current = null; persist(); S.view = 'home'; S.anim = true; render(); toast('Turnier gelöscht', 'trash');
+    if (!ok) return; if (t.live) { await Live.end(t).catch(() => { }); } S.db.list = S.db.list.filter(x => x.id !== t.id); S.db.current = null; persist(); S.view = 'home'; S.anim = true; render(); toast('Turnier gelöscht', 'trash');
   },
   adopt() {
-    const t = clone(S.viewer); t.id = uid(); t.created = Date.now(); normalize(t);
+    if (Live.role === 'view') { Live.stop(); S.liveView = false; }
+    const t = clone(S.viewer); delete t.live; delete t.liveRoom; t.id = uid(); t.created = Date.now(); normalize(t);
     S.db.list.push(t); S.db.current = t.id; S.viewer = null; history.replaceState(null, '', location.pathname + location.search);
     persist(); S.view = 'run'; S.anim = true; render(); toast('Turnier übernommen – du kannst jetzt Ergebnisse eintragen');
   }
 };
+
+Object.assign(A, LA);
+function resumeLiveFor(t) {
+  if (!t || !t.live || !t.live.room) return;
+  if (Live.role === 'admin' && Live.room === t.live.room) return;
+  if (Live.room) Live.stop();
+  Live.resumeAdmin(t);
+}
 
 /* ============ Events ============ */
 document.addEventListener('click', e => {
@@ -2298,6 +3075,7 @@ document.addEventListener('click', e => {
   const fn = A[el.dataset.a];
   if (fn) { fn(el, e); }
 });
+document.addEventListener('focusout', () => { setTimeout(() => { if (S.dirty) softRender(); }, 60); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'addTeam') { e.preventDefault(); A.addTeam(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-a]') && e.target.tagName !== 'BUTTON') { e.preventDefault(); e.target.click(); return; }
@@ -2329,7 +3107,7 @@ document.addEventListener('change', e => {
         const d = JSON.parse(rd.result);
         const arr = d.tournament ? [d.tournament] : d.t ? [d.t] : Array.isArray(d.list) ? d.list : Array.isArray(d) ? d : [d];
         let last = null;
-        arr.forEach(x => { if (!x || !Array.isArray(x.teams)) throw new Error('bad'); const t = normalize(clone(x)); if (S.db.list.some(y => y.id === t.id)) t.id = uid(); S.db.list.push(t); last = t; });
+        arr.forEach(x => { if (!x || !Array.isArray(x.teams)) throw new Error('bad'); const t = normalize(clone(x)); delete t.live; if (S.db.list.some(y => y.id === t.id)) t.id = uid(); S.db.list.push(t); last = t; });
         if (!last) throw new Error('empty');
         S.db.current = last.id; persist(); S.view = last.started ? 'run' : 'setup'; S.step = 0; S.tab = 'live'; S.anim = true; render(); toast(`„${last.name}“ importiert`, 'upload');
       } catch (err) { toast('Datei konnte nicht gelesen werden', 'alert'); }
@@ -2341,6 +3119,14 @@ function setTheme(th) { document.documentElement.dataset.theme = th; try { local
 
 async function loadFromHash() {
   const h = location.hash;
+  if (h.startsWith('#ref=')) {
+    const [room, sec] = h.slice(5).split('.');
+    S.view = 'ref'; S.viewer = null; closeSheet(); Live.startRef(room || '', sec || ''); return true;
+  }
+  if (h.startsWith('#live=')) {
+    if (S.view === 'ref') S.view = 'run';
+    S.view = 'run'; S.tab = 'live'; S.filter = 'all'; S.fteam = ''; closeSheet(); Live.startView(h.slice(6)); return true;
+  }
   if (h.startsWith('#view=')) {
     try {
       const d = await decodeShare(h.slice(6));
@@ -2364,7 +3150,8 @@ window.addEventListener('hashchange', async () => { if (await loadFromHash()) { 
       S.step = clamp(u.step | 0, 0, 3); if (u.tab) S.tab = u.tab;
     }
   } catch (e) { }
-  await loadFromHash();
+  const viaHash = await loadFromHash();
+  if (!viaHash && S.view !== 'home') resumeLiveFor(cur());
   render();
   setInterval(tick, 500);
 })();

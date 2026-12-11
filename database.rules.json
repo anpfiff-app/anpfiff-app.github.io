@@ -1,0 +1,146 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "secrets": {
+      "$room": {
+        ".read": false,
+        ".write": "auth != null && $room.matches(/^[A-Za-z0-9_-]{12,40}$/) && (!data.exists() || (data.child('admin').exists() && root.child('joins').child($room).child(auth.uid).val() === data.child('admin').val()))",
+        ".validate": "newData.hasChildren(['admin', 'ref'])",
+        "admin": {
+          ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 64"
+        },
+        "ref": {
+          ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 64"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "joins": {
+      "$room": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && root.child('secrets').child($room).exists() && (newData.val() === root.child('secrets').child($room).child('admin').val() || newData.val() === root.child('secrets').child($room).child('ref').val())"
+        }
+      }
+    },
+    "rooms": {
+      "$room": {
+        ".read": true,
+        "t": {
+          ".write": "auth != null && root.child('secrets').child($room).child('admin').exists() && root.child('joins').child($room).child(auth.uid).val() === root.child('secrets').child($room).child('admin').val()",
+          ".validate": "newData.hasChildren(['name', 'v', 'ts', 'json'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "v": {
+            ".validate": "newData.isNumber()"
+          },
+          "epoch": {
+            ".validate": "newData.isNumber()"
+          },
+          "ts": {
+            ".validate": "newData.isNumber()"
+          },
+          "ended": {
+            ".validate": "newData.isBoolean()"
+          },
+          "json": {
+            ".validate": "newData.isString() && newData.val().length <= 2000000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "r": {
+          ".write": "auth != null && root.child('secrets').child($room).child('admin').exists() && root.child('joins').child($room).child(auth.uid).val() === root.child('secrets').child($room).child('admin').val()",
+          "$match": {
+            ".write": "auth != null && root.child('secrets').child($room).exists() && (root.child('joins').child($room).child(auth.uid).val() === root.child('secrets').child($room).child('admin').val() || root.child('joins').child($room).child(auth.uid).val() === root.child('secrets').child($room).child('ref').val())",
+            ".validate": "$match.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.hasChildren(['by', 'ts']) && newData.child('by').val() === auth.uid",
+            "hs": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99"
+            },
+            "as": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99"
+            },
+            "ph": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99"
+            },
+            "pa": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 99"
+            },
+            "done": {
+              ".validate": "newData.isBoolean()"
+            },
+            "startedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "pausedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "elapsed": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
+            },
+            "doneAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "rh": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "ra": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "by": {
+              ".validate": "newData.isString()"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "live": {
+          "$match": {
+            ".write": "auth != null && root.child('secrets').child($room).exists() && (root.child('joins').child($room).child(auth.uid).val() === root.child('secrets').child($room).child('admin').val() || root.child('joins').child($room).child(auth.uid).val() === root.child('secrets').child($room).child('ref').val())",
+            ".validate": "newData.hasChildren(['by', 'ts']) && newData.child('by').val() === auth.uid",
+            "by": {
+              ".validate": "newData.isString()"
+            },
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "presence": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('secrets').child($room).exists()",
+            ".validate": "newData.hasChildren(['role', 'ts'])",
+            "role": {
+              ".validate": "newData.isString() && (newData.val() === 'admin' || newData.val() === 'ref' || newData.val() === 'view')"
+            },
+            "field": {
+              ".validate": "newData.isString() && newData.val().length <= 8"
+            },
+            "ts": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
